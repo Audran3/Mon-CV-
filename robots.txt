@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://audran3.github.io/Mon-CV-/sitemap.xml
