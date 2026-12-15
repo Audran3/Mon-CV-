@@ -41,7 +41,7 @@
 <body>
 <h1 class="sr-only">Audran — Technicien informatique en alternance</h1>
 <main class="page">
-<h2 class="sr-only">CV d'Audran en calendrier de l'Avent décoré, avec un Père Noël et trois rennes au galop qui passent sur le calendrier toutes les 45 secondes en lâchant des cadeaux, et des boutons pour tout débloquer, tout refermer et afficher le CV complet.</h2>
+<h2 class="sr-only">CV d'Audran en calendrier de l'Avent décoré : les cases sont de petites portes qui pivotent en 3D sur leur charnière pour révéler une niche ; Père Noël, rennes et cadeaux passent sur le calendrier, avec des boutons pour tout débloquer, tout refermer et afficher le CV complet.</h2>
 <style>
 .cal{position:relative;overflow:hidden;background:#14231c;border-radius:14px;padding:0 16px;color:#f3ead7;font-size:13px;border:3px solid #7a1f24;outline:2px solid #c9a14a;outline-offset:-8px}
 .garland{display:block;width:100%;height:44px}
@@ -50,7 +50,7 @@
 @keyframes blink{50%{opacity:.35}}
 .snow{position:absolute;top:-20px;color:#ffffff;opacity:.75;animation:fall linear infinite;pointer-events:none;z-index:0}
 @keyframes fall{to{transform:translateY(900px) rotate(200deg)}}
-.santa{position:absolute;top:0;left:0;width:245px;height:58px;z-index:4;pointer-events:none;opacity:0}
+.santa{position:absolute;top:0;left:0;width:245px;height:58px;z-index:6;pointer-events:none;opacity:0}
 .santa svg{overflow:visible}
 .bob{animation:bob .42s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 60%}
 @keyframes bob{from{transform:translateY(1.5px) rotate(2deg)}to{transform:translateY(-2px) rotate(-2deg)}}
@@ -60,9 +60,10 @@
 @keyframes swingB{from{transform:rotate(-28deg)}to{transform:rotate(32deg)}}
 .dr2 .bob,.dr2 .leg{animation-delay:-.14s}
 .dr3 .bob,.dr3 .leg{animation-delay:-.28s}
-.drop{position:absolute;width:14px;height:12px;border-radius:2px;z-index:3;pointer-events:none}
+.drop{position:absolute;width:14px;height:12px;border-radius:2px;z-index:5;pointer-events:none}
 .drop::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#f3ead7}
 .drop::after{content:"";position:absolute;top:50%;left:0;right:0;height:3px;margin-top:-1.5px;background:#f3ead7}
+.spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe39a;pointer-events:none;z-index:5}
 .hd{position:relative;display:flex;justify-content:space-between;align-items:flex-end;margin:0 4px 12px;gap:8px;flex-wrap:wrap}
 .ttl{font-size:21px;font-weight:500;color:#f3ead7;display:flex;align-items:center;gap:8px}
 .sub{color:#b9c7bd;font-size:12px}
@@ -77,39 +78,55 @@
 .btn.cream{background:#f3ead7;border-color:#f3ead7;color:#7a1f24;font-weight:500}
 .btn.cream:hover{background:#ffffff}
 .holly{position:absolute;width:46px;height:34px;top:-14px;right:-6px}
-.grid{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:54px;grid-auto-flow:dense;gap:7px}
-.door{position:relative;border-radius:8px;background:#7a1f24;border:2px dashed #b9474d;color:#f3ead7;font-weight:500;display:flex;align-items:center;justify-content:center;padding:0;font-size:18px;overflow:hidden;cursor:not-allowed;transition:transform .15s,opacity .2s}
-.door.g{background:#1f4a35;border-color:#3d7a5a}
-.door.b{background:#203a63;border-color:#3e5e95}
-.door.w2{grid-column:span 2}.door.h2{grid-row:span 2}.door.big{grid-column:span 2;grid-row:span 2;font-size:34px}
-.door.gift{background:#c9a14a;border:2px solid #e2c27a;color:#3b2a08}
-.door.gift::before,.door.gift::after{content:"";position:absolute;background:#9b2c32}
-.door.gift::before{left:50%;top:0;bottom:0;width:8px;transform:translateX(-50%)}
-.door.gift::after{top:50%;left:0;right:0;height:8px;transform:translateY(-50%)}
-.door .n{position:relative;z-index:1}
-.door.gift .n{background:#f3ead7;color:#7a1f24;border-radius:999px;min-width:30px;padding:2px 7px;font-size:15px}
-.door.gift.big .n{font-size:24px;min-width:44px}
-.door .d{position:absolute;bottom:4px;right:5px;font-size:13px;opacity:.8}
-.door .lk{position:absolute;top:4px;left:5px;font-size:12px;opacity:.7;z-index:1}
-.door.wait{opacity:.6}
-.door.next,.door.free{opacity:1;cursor:pointer}
-.door.next{animation:pulse 1.4s infinite}
-.door.next:hover,.door.free:hover{transform:scale(1.05)}
+.grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:54px;grid-auto-flow:dense;gap:7px}
+
+/* Case = cadre fixe (slot) + niche (inside) + porte qui pivote (leaf) */
+.slot{position:relative;padding:0;border:0;background:none;perspective:700px;cursor:not-allowed;font:inherit;color:inherit}
+.slot.w2{grid-column:span 2}.slot.h2{grid-row:span 2}.slot.big{grid-column:span 2;grid-row:span 2}
+.inside{position:absolute;inset:0;border-radius:8px;background:#0b1510;box-shadow:inset 0 3px 8px rgba(0,0,0,.8),inset 0 0 0 2px #2a3a30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#e2c27a;overflow:hidden}
+.inside i{font-size:22px}
+.slot.big .inside i{font-size:34px}
+.inside small{font-size:10px;color:#cdbb8a;letter-spacing:.03em;text-align:center;line-height:1.1;padding:0 3px}
+.slot.cv .inside{background:#2a1c08;box-shadow:inset 0 3px 10px rgba(0,0,0,.75),inset 0 0 0 2px #6b5220}
+.slot.cv .inside i{color:#ffd877}
+.leaf{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.3,1.35,.5,1);z-index:1}
+.face{position:absolute;inset:0;border-radius:8px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.front{background:#7a1f24;border:2px dashed #b9474d;color:#f3ead7;font-weight:500;font-size:18px}
+.slot.g .front{background:#1f4a35;border-color:#3d7a5a}
+.slot.b .front{background:#203a63;border-color:#3e5e95}
+.slot.big .front{font-size:34px}
+.slot.cv .front{background:#c9a14a;border:2px solid #e2c27a;color:#3b2a08}
+.slot.cv .front::before,.slot.cv .front::after{content:"";position:absolute;background:#9b2c32}
+.slot.cv .front::before{left:50%;top:0;bottom:0;width:8px;transform:translateX(-50%)}
+.slot.cv .front::after{top:50%;left:0;right:0;height:8px;transform:translateY(-50%)}
+.front .n{position:relative;z-index:1}
+.slot.cv .front .n{background:#f3ead7;color:#7a1f24;border-radius:999px;min-width:30px;padding:2px 7px;font-size:15px}
+.slot.cv.big .front .n{font-size:24px;min-width:44px}
+.front .d{position:absolute;bottom:4px;right:5px;font-size:13px;opacity:.8}
+.front .lk{position:absolute;top:4px;left:5px;font-size:12px;opacity:.7;z-index:1}
+.front .tab{position:absolute;right:3px;top:50%;width:5px;height:16px;margin-top:-8px;border-radius:3px;background:rgba(255,255,255,.35)}
+.back{transform:rotateY(180deg);background:#d8c8a0;border:2px solid #bfae84;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.04) 0 2px,transparent 2px 6px)}
+.back::after{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:2px;background:rgba(0,0,0,.12)}
+
+.slot.wait .front{filter:brightness(.6) saturate(.7)}
+.slot.next,.slot.free,.slot.seen{cursor:pointer}
+.slot.next .lk,.slot.free .lk{display:none}
+.slot.next .leaf{animation:pulse 1.4s infinite;border-radius:8px}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(226,194,122,0)}50%{box-shadow:0 0 0 4px rgba(226,194,122,.85)}}
-.door.next .lk,.door.free .lk{display:none}
-.door.seen{background:#e9dfc8;border:2px solid #e9dfc8;color:#7a1f24;cursor:pointer;opacity:1}
-.door.seen::before,.door.seen::after{display:none}
-.door.seen .n{background:transparent}
-.door.seen .d{color:#7a1f24}
-.door.seen .lk{display:none}
-.door.cur{outline:3px solid #e2c27a;outline-offset:1px}
-.door.shake{animation:shake .35s}
+.slot.next:hover .leaf,.slot.free:hover .leaf{transform:rotateY(-14deg)}
+.slot.seen .leaf{transform:rotateY(-112deg);animation:none}
+.slot.seen{z-index:3}
+.slot.cur .inside{box-shadow:inset 0 3px 8px rgba(0,0,0,.8),inset 0 0 0 2px #e2c27a}
+.slot.shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .deco{display:flex;align-items:center;justify-content:center;font-size:26px}
+
 .panel{position:relative;margin-top:14px;background:#f3ead7;color:#2a2416;border-radius:10px;padding:14px 16px;min-height:100px;border:2px solid #c9a14a}
 .panel h3{color:#7a1f24;margin:0 0 6px;font-size:16px;font-weight:500;display:flex;align-items:center;gap:8px}
 .panel ul{margin:0;padding-left:18px;line-height:1.6}
 .panel p{margin:0;line-height:1.6}
+.panel.pop{animation:pop .35s ease-out}
+@keyframes pop{from{transform:translateY(6px);opacity:.3}to{transform:none;opacity:1}}
 .tag{font-size:11px;padding:2px 8px;border-radius:999px;background:#c9a14a;color:#3b2a08}
 .tag.x{background:#1f4a35;color:#e9f3ec}
 .tag.w{background:#7a1f24;color:#f3ead7}
@@ -135,8 +152,8 @@
 .ft{position:absolute;bottom:8px;left:16px;right:16px;display:flex;justify-content:space-between;color:#3b4a42;font-size:12px}
 .lg{display:inline-block;width:10px;height:10px;border-radius:2px;background:#c9a14a;margin-right:5px;vertical-align:-1px}
 .hide{display:none!important}
-@media (max-width:520px){.cols{grid-template-columns:1fr}.sheet .coord{text-align:left}}
-@media (prefers-reduced-motion:reduce){.snow,.bulb,.door.next,.door.shake{animation:none}.door{transition:none}.santa{display:none}.bob,.leg{animation:none}}
+@media (max-width:520px){.cols{grid-template-columns:1fr}.sheet .coord{text-align:left}.inside small{display:none}}
+@media (prefers-reduced-motion:reduce){.snow,.bulb,.slot.next .leaf,.slot.shake,.bob,.leg,.panel.pop{animation:none}.leaf{transition:none}.santa{display:none}}
 </style>
 <div class="cal" id="cal">
   <svg class="garland" viewBox="0 0 640 44" preserveAspectRatio="none" aria-hidden="true">
@@ -229,77 +246,82 @@
   <div class="ft"><span><span class="lg"></span>Section du CV</span><span>© Audran</span></div>
 </div>
 <script>
-const S={1:["Profil",["18 ans, étudiant BTS SIO SISR — CFAI Saint-Étienne","Sérieux, motivé, autonome","Recherche une alternance dès septembre 2026"]],
-3:["Expérience",["Desjoyaux — VM, switchs, Windows 11 (2025)","Police Nationale — masterisation, imprimantes (2024)","IUT Saint-Étienne — postes et réseau (2023)","SDIS — adressage IP (2023)"]],
-6:["Formation",["BTS SIO SISR — 2026-2028","Bac Pro CIEL — obtenu en 2026","Brevet — mention Bien (2022)"]],
-9:["Compétences",["Virtualisation","Réseaux TCP/IP, switch et routeur","Bases de la cybersécurité","Windows 10/11, Excel, Word"]],
-12:["Langues",["Français — C2","Espagnol — B2","Anglais — A2+"]],
-15:["Centres d'intérêt",["Vélo en compétition","Natation","Voyages : Italie, Espagne, Angleterre"]],
-18:["Contact",["France · Permis B","prenom.nom@exemple.fr","Télécharger le CV (.md)"]],
-24:["Surprise du 24",["Disponible pour une alternance en septembre 2026 — à vous d'ouvrir la porte !"]]};
-const X={2:["Astuce réseau","ipconfig /all affiche toute la configuration réseau d'un poste Windows : adresse IP, passerelle, DNS, adresse MAC."],
-4:["Le saviez-vous ?","Une adresse IPv4 compte 32 bits, soit environ 4,3 milliards d'adresses possibles. C'est pour ça qu'IPv6 existe."],
-5:["Flocon","Joyeux mois de décembre ! Il reste encore plein de cases à ouvrir avant Noël."],
-7:["Raccourci Windows","Win + V ouvre l'historique du presse-papiers : pratique pour retrouver un texte copié plus tôt."],
-8:["Étoile du jour","Une étoile pour toi : tu avances bien dans le calendrier."],
-10:["Astuce sécurité","Un bon mot de passe est long : une phrase de plusieurs mots vaut mieux qu'un mot court plein de symboles."],
-11:["Petit cadeau","Un emballage cadeau parfait, c'est comme un câble réseau bien rangé : ça ne se voit que quand c'est raté."],
-13:["Commande utile","ping vérifie qu'une machine répond sur le réseau ; tracert montre le chemin emprunté jusqu'à elle."],
-14:["Raccourci Windows","Win + L verrouille la session en une seconde. Réflexe à prendre dès qu'on quitte son poste."],
-16:["Clochette","Ding dong ! La grande case du 24 se rapproche."],
-17:["Le saviez-vous ?","Le modèle OSI découpe un réseau en 7 couches, de la couche physique (câbles) à la couche application."],
-19:["Astuce virtualisation","Un instantané (snapshot) d'une machine virtuelle permet de revenir en arrière après un test raté."],
-20:["Raccourci Windows","Ctrl + Maj + Échap ouvre directement le gestionnaire des tâches."],
-21:["Le saviez-vous ?","Le port 443 est celui du HTTPS : le petit cadenas dans la barre d'adresse du navigateur."],
-22:["Bougie","Une bougie pour l'ambiance : prends une pause, Noël approche."],
-23:["Veille de la veille","Il ne reste plus que la plus grande case du calendrier."]};
+const S={1:["Profil","ti-user",["18 ans, étudiant BTS SIO SISR — CFAI Saint-Étienne","Sérieux, motivé, autonome","Recherche une alternance dès septembre 2026"]],
+3:["Expérience","ti-briefcase",["Desjoyaux — VM, switchs, Windows 11 (2025)","Police Nationale — masterisation, imprimantes (2024)","IUT Saint-Étienne — postes et réseau (2023)","SDIS — adressage IP (2023)"]],
+6:["Formation","ti-school",["BTS SIO SISR — 2026-2028","Bac Pro CIEL — obtenu en 2026","Brevet — mention Bien (2022)"]],
+9:["Compétences","ti-cpu",["Virtualisation","Réseaux TCP/IP, switch et routeur","Bases de la cybersécurité","Windows 10/11, Excel, Word"]],
+12:["Langues","ti-language",["Français — C2","Espagnol — B2","Anglais — A2+"]],
+15:["Centres d'intérêt","ti-bike",["Vélo en compétition","Natation","Voyages : Italie, Espagne, Angleterre"]],
+18:["Contact","ti-mail",["France · Permis B","prenom.nom@exemple.fr","Télécharger le CV (.md)"]],
+24:["Surprise du 24","ti-star",["Disponible pour une alternance en septembre 2026 — à vous d'ouvrir la porte !"]]};
+const X={2:["Astuce réseau","ti-network","ipconfig /all affiche toute la configuration réseau d'un poste Windows : adresse IP, passerelle, DNS, adresse MAC."],
+4:["Le saviez-vous ?","ti-bulb","Une adresse IPv4 compte 32 bits, soit environ 4,3 milliards d'adresses possibles. C'est pour ça qu'IPv6 existe."],
+5:["Flocon","ti-snowflake","Joyeux mois de décembre ! Il reste encore plein de cases à ouvrir avant Noël."],
+7:["Raccourci Windows","ti-keyboard","Win + V ouvre l'historique du presse-papiers : pratique pour retrouver un texte copié plus tôt."],
+8:["Étoile du jour","ti-star","Une étoile pour toi : tu avances bien dans le calendrier."],
+10:["Astuce sécurité","ti-shield-lock","Un bon mot de passe est long : une phrase de plusieurs mots vaut mieux qu'un mot court plein de symboles."],
+11:["Petit cadeau","ti-gift","Un emballage cadeau parfait, c'est comme un câble réseau bien rangé : ça ne se voit que quand c'est raté."],
+13:["Commande utile","ti-terminal-2","ping vérifie qu'une machine répond sur le réseau ; tracert montre le chemin emprunté jusqu'à elle."],
+14:["Raccourci Windows","ti-keyboard","Win + L verrouille la session en une seconde. Réflexe à prendre dès qu'on quitte son poste."],
+16:["Clochette","ti-bell","Ding dong ! La grande case du 24 se rapproche."],
+17:["Le saviez-vous ?","ti-bulb","Le modèle OSI découpe un réseau en 7 couches, de la couche physique (câbles) à la couche application."],
+19:["Astuce virtualisation","ti-server","Un instantané (snapshot) d'une machine virtuelle permet de revenir en arrière après un test raté."],
+20:["Raccourci Windows","ti-keyboard","Ctrl + Maj + Échap ouvre directement le gestionnaire des tâches."],
+21:["Le saviez-vous ?","ti-lock","Le port 443 est celui du HTTPS : le petit cadenas dans la barre d'adresse du navigateur."],
+22:["Bougie","ti-candle","Une bougie pour l'ambiance : prends une pause, Noël approche."],
+23:["Veille de la veille","ti-moon-stars","Il ne reste plus que la plus grande case du calendrier."]};
 const size={24:'big',1:'big',12:'big',6:'w2',18:'w2',9:'w2',15:'w2',3:'h2',20:'h2',7:'h2'};
 const tint={2:'g',5:'b',8:'g',11:'b',14:'g',16:'b',19:'g',22:'b',23:'g',10:'g',13:'b'};
 const deco={5:'ti-snowflake',16:'ti-bell',22:'ti-candle',11:'ti-gift',8:'ti-star'};
 const order=[24,7,1,19,'tree',12,3,22,9,15,5,11,18,2,16,6,21,13,4,20,'gift',8,17,10,23,14];
 const $=id=>document.getElementById(id);
-const g=$('grid'),p=$('panel'),cnt=$('cnt'),unl=$('unl'),cvb=$('cvb'),calView=$('calView'),cvView=$('cvView');
+const g=$('grid'),p=$('panel'),cnt=$('cnt'),unl=$('unl'),cvb=$('cvb'),calView=$('calView'),cvView=$('cvView'),cal=$('cal'),santa=$('santa');
 const holly='<svg class="holly" viewBox="0 0 46 34" aria-hidden="true"><ellipse cx="14" cy="14" rx="13" ry="6" fill="#2c6248" transform="rotate(-25 14 14)"/><ellipse cx="32" cy="14" rx="13" ry="6" fill="#1f4a35" transform="rotate(25 32 14)"/><circle cx="21" cy="20" r="4" fill="#c0392b"/><circle cx="27" cy="22" r="4" fill="#d9534f"/><circle cx="23" cy="26" r="4" fill="#a93226"/></svg>';
-const doors={},seen=new Set();let unlocked=false;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const doors={},seen=new Set();let unlocked=false,cvOn=false;
 function nextDoor(){for(let i=1;i<=24;i++)if(!seen.has(i))return i;return 0;}
-function intro(){p.innerHTML=holly+'<h3>Commence par la case 1</h3><p>Les cases s\'ouvrent dans l\'ordre, de 1 à 24 : la case suivante brille. Pressé ? « Tout débloquer » permet de les ouvrir dans n\'importe quel ordre, et « CV complet » affiche tout le CV sur une seule page.</p>';}
+function setPanel(html){p.innerHTML=holly+html;p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop');}
+function intro(){setPanel('<h3>Commence par la case 1</h3><p>Les cases s\'ouvrent dans l\'ordre, de 1 à 24 : la case suivante brille. Pressé ? « Tout débloquer » permet de les ouvrir dans n\'importe quel ordre, et « CV complet » affiche tout le CV sur une seule page.</p>');}
 function refresh(){const nx=nextDoor();cnt.textContent=seen.size+' / 24 cases ouvertes';
  Object.entries(doors).forEach(([k,b])=>{k=+k;const s=seen.has(k);
   b.classList.toggle('seen',s);b.classList.toggle('free',unlocked&&!s);b.classList.toggle('next',!unlocked&&k===nx);b.classList.toggle('wait',!unlocked&&!s&&k!==nx);
   b.setAttribute('aria-label',s?'Revoir la case '+k:(unlocked||k===nx)?'Ouvrir la case '+k:'Case '+k+', fermée');});
  unl.classList.toggle('gold',!unlocked);unl.classList.toggle('done',unlocked);
  unl.innerHTML=unlocked?'<i class="ti ti-lock-open" aria-hidden="true"></i>Tout est débloqué':'<i class="ti ti-lock-open" aria-hidden="true"></i>Tout débloquer';}
-function show(n){document.querySelectorAll('.door.cur').forEach(d=>d.classList.remove('cur'));doors[n].classList.add('cur');
- if(S[n]){p.innerHTML=holly+'<h3>Case '+n+' · '+S[n][0]+' <span class="tag">CV</span></h3><ul>'+S[n][1].map(x=>'<li>'+x+'</li>').join('')+'</ul>';}
- else{p.innerHTML=holly+'<h3>Case '+n+' · '+X[n][0]+' <span class="tag x">Bonus</span></h3><p></p>';p.querySelector('p').textContent=X[n][1];}
+function show(n){document.querySelectorAll('.slot.cur').forEach(d=>d.classList.remove('cur'));doors[n].classList.add('cur');
+ if(S[n]){setPanel('<h3>Case '+n+' · '+S[n][0]+' <span class="tag">CV</span></h3><ul>'+S[n][2].map(x=>'<li>'+x+'</li>').join('')+'</ul>');}
+ else{setPanel('<h3>Case '+n+' · '+X[n][0]+' <span class="tag x">Bonus</span></h3><p></p>');p.querySelector('p').textContent=X[n][2];}
  if(seen.size===24)p.insertAdjacentHTML('beforeend','<p style="margin-top:8px;color:#7a1f24">Bravo, tu as ouvert tout le calendrier. Joyeux Noël !</p>');}
+function sparkle(b){if(reduce)return;const r=b.getBoundingClientRect(),c=cal.getBoundingClientRect();
+ const cx=r.left-c.left+r.width/2,cy=r.top-c.top+r.height/2;
+ for(let i=0;i<12;i++){const s=document.createElement('span');s.className='spark';s.style.left=cx+'px';s.style.top=cy+'px';cal.appendChild(s);
+  const a=Math.random()*Math.PI*2,d=18+Math.random()*26;
+  s.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+Math.cos(a)*d+'px,'+Math.sin(a)*d+'px) scale(.3)',opacity:0}],{duration:650+Math.random()*250,easing:'ease-out'}).onfinish=()=>s.remove();}}
 order.forEach(n=>{
  if(typeof n==='string'){const d=document.createElement('div');d.className='deco';d.setAttribute('aria-hidden','true');d.innerHTML='<i class="ti ti-'+(n==='tree'?'christmas-tree':'gift')+'" style="color:'+(n==='tree'?'#3d9a6a':'#c9a14a')+'"></i>';g.appendChild(d);return;}
- const b=document.createElement('button');b.className='door '+(size[n]||'')+' '+(tint[n]||'')+(S[n]?' gift':'');
- b.innerHTML='<i class="ti ti-lock lk" aria-hidden="true"></i><span class="n">'+n+'</span>'+(deco[n]&&!S[n]?'<i class="ti '+deco[n]+' d" aria-hidden="true"></i>':'');
+ const isCv=!!S[n],ic=isCv?S[n][1]:X[n][1],lab=isCv?S[n][0]:X[n][0];
+ const b=document.createElement('button');b.className='slot '+(size[n]||'')+' '+(tint[n]||'')+(isCv?' cv':'');
+ b.innerHTML='<span class="inside" aria-hidden="true"><i class="ti '+ic+'"></i><small>'+lab+'</small></span>'+
+  '<span class="leaf" aria-hidden="true"><span class="face front"><i class="ti ti-lock lk"></i><span class="n">'+n+'</span>'+(deco[n]&&!isCv?'<i class="ti '+deco[n]+' d"></i>':'')+'<span class="tab"></span></span><span class="face back"></span></span>';
  b.onclick=()=>{
   if(seen.has(n)){show(n);return;}
-  if(unlocked||n===nextDoor()){seen.add(n);refresh();show(n);return;}
+  if(unlocked||n===nextDoor()){seen.add(n);refresh();sparkle(b);show(n);return;}
   b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
-  p.innerHTML=holly+'<h3>Pas si vite ! <span class="tag w">Fermée</span></h3><p>La case '+n+' s\'ouvrira après les autres. Ouvre d\'abord la case '+nextDoor()+', celle qui brille, utilise « Tout débloquer », ou lis directement le « CV complet ».</p>';
+  setPanel('<h3>Pas si vite ! <span class="tag w">Fermée</span></h3><p>La case '+n+' s\'ouvrira après les autres. Ouvre d\'abord la case '+nextDoor()+', celle qui brille, utilise « Tout débloquer », ou lis directement le « CV complet ».</p>');
  };
  doors[n]=b;g.appendChild(b);});
-/* Vue CV : le Père Noël disparaît et les cadeaux en vol sont retirés */
-let cvOn=false;
+
 function setCv(on){cvOn=on;calView.classList.toggle('hide',on);cvView.classList.toggle('hide',!on);
  cvb.innerHTML=on?'<i class="ti ti-calendar" aria-hidden="true"></i>Calendrier':'<i class="ti ti-file-text" aria-hidden="true"></i>CV complet';
  unl.classList.toggle('hide',on);$('rst').classList.toggle('hide',on);cnt.classList.toggle('hide',on);
- if(on){$('santa').style.opacity=0;document.querySelectorAll('.drop').forEach(d=>d.remove());}}
+ if(on){santa.style.opacity=0;document.querySelectorAll('.drop,.spark').forEach(d=>d.remove());}}
 cvb.onclick=()=>setCv(!cvOn);
 $('back').onclick=()=>setCv(false);
 unl.onclick=()=>{if(unlocked)return;unlocked=true;refresh();
- p.innerHTML=holly+'<h3>Toutes les cases sont débloquées <span class="tag">Libre</span></h3><p>Ouvre les cases dans l\'ordre que tu veux. Les cases dorées contiennent le CV : Profil (1), Expérience (3), Formation (6), Compétences (9), Langues (12), Centres d\'intérêt (15), Contact (18) et la surprise du 24.</p>';};
-$('rst').onclick=()=>{seen.clear();unlocked=false;document.querySelectorAll('.door.cur').forEach(d=>d.classList.remove('cur'));refresh();intro();};
+ setPanel('<h3>Toutes les cases sont débloquées <span class="tag">Libre</span></h3><p>Ouvre les cases dans l\'ordre que tu veux. Les cases dorées contiennent le CV : Profil (1), Expérience (3), Formation (6), Compétences (9), Langues (12), Centres d\'intérêt (15), Contact (18) et la surprise du 24.</p>');};
+$('rst').onclick=()=>{seen.clear();unlocked=false;document.querySelectorAll('.slot.cur').forEach(d=>d.classList.remove('cur'));refresh();intro();};
 intro();refresh();
-const cal=$('cal');
-for(let i=0;i<18;i++){const s=document.createElement('i');s.className='ti ti-snowflake snow';s.setAttribute('aria-hidden','true');
- s.style.left=(Math.random()*100)+'%';s.style.fontSize=(9+Math.random()*9)+'px';s.style.animationDuration=(7+Math.random()*8)+'s';s.style.animationDelay=(-Math.random()*12)+'s';cal.appendChild(s);}
-/* Rennes : un groupe positionné (attribut transform) contient un groupe animé (CSS), pour que l'animation n'écrase pas la position */
+
 function deer(x,cls,nose){
  return '<g transform="translate('+x+' 0)"><g class="'+cls+'"><g class="bob">'+
   '<g stroke="#6e4626" stroke-width="3" stroke-linecap="round">'+
@@ -315,7 +337,9 @@ function deer(x,cls,nose){
   '<path d="M10 25 Q17 22 24 25" stroke="#c9a14a" stroke-width="2" fill="none"/>'+
  '</g></g></g>';}
 $('sleigh').insertAdjacentHTML('beforeend',deer(98,'dr1',false)+deer(146,'dr2',false)+deer(194,'dr3',true));
-const santa=$('santa');
+
+for(let i=0;i<18;i++){const s=document.createElement('i');s.className='ti ti-snowflake snow';s.setAttribute('aria-hidden','true');
+ s.style.left=(Math.random()*100)+'%';s.style.fontSize=(9+Math.random()*9)+'px';s.style.animationDuration=(7+Math.random()*8)+'s';s.style.animationDelay=(-Math.random()*12)+'s';cal.appendChild(s);}
 const giftColors=['#c0392b','#2c6248','#c9a14a','#3e5e95','#8e44ad'];
 function dropGift(x,y){
  const d=document.createElement('div');d.className='drop';d.style.background=giftColors[Math.floor(Math.random()*giftColors.length)];
@@ -323,7 +347,7 @@ function dropGift(x,y){
  const H=cal.clientHeight-y-34-Math.random()*14, dx=45+Math.random()*40, r=(Math.random()<.5?-1:1)*(180+Math.random()*260);
  const a=d.animate([{transform:'translate(0,0) rotate(0deg)',opacity:1},{transform:'translate('+dx+'px,'+H+'px) rotate('+r+'deg)',opacity:1,offset:.8},{transform:'translate('+(dx+6)+'px,'+H+'px) rotate('+r+'deg)',opacity:0}],{duration:2800,easing:'cubic-bezier(.35,0,.85,.55)'});
  a.onfinish=()=>d.remove();}
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+if(!reduce){
  const FLY=10000,PERIOD=45000,SW=245;let t0=null,lastDrop=0;
  function frame(ts){if(t0===null)t0=ts;const W=cal.clientWidth,e=(ts-t0)%PERIOD;
   if(e<FLY&&!cvOn){const k=e/FLY,x=-SW-10+(W+SW+30)*k,y=46+Math.sin(k*Math.PI*5)*6;
