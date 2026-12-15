@@ -41,7 +41,7 @@
 <body>
 <h1 class="sr-only">Audran — Technicien informatique en alternance</h1>
 <main class="page">
-<h2 class="sr-only">CV d'Audran en calendrier de l'Avent décoré, avec un Père Noël et trois rennes qui passent toutes les 45 secondes en lâchant des cadeaux, et des boutons pour tout débloquer, tout refermer et afficher le CV complet.</h2>
+<h2 class="sr-only">CV d'Audran en calendrier de l'Avent décoré, avec un Père Noël et trois rennes au galop qui passent toutes les 45 secondes en lâchant des cadeaux, et des boutons pour tout débloquer, tout refermer et afficher le CV complet.</h2>
 <style>
 .cal{position:relative;overflow:hidden;background:#14231c;border-radius:14px;padding:0 16px;color:#f3ead7;font-size:13px;border:3px solid #7a1f24;outline:2px solid #c9a14a;outline-offset:-8px}
 .garland{display:block;width:100%;height:44px}
@@ -50,10 +50,16 @@
 @keyframes blink{50%{opacity:.35}}
 .snow{position:absolute;top:-20px;color:#ffffff;opacity:.75;animation:fall linear infinite;pointer-events:none;z-index:0}
 @keyframes fall{to{transform:translateY(900px) rotate(200deg)}}
-.santa{position:absolute;top:0;left:0;width:245px;height:56px;z-index:4;pointer-events:none;opacity:0}
-.deer{animation:gallop .45s ease-in-out infinite alternate}
-.deer.d2{animation-delay:.15s}.deer.d3{animation-delay:.3s}
-@keyframes gallop{to{transform:translateY(-3px)}}
+.santa{position:absolute;top:0;left:0;width:245px;height:58px;z-index:4;pointer-events:none;opacity:0}
+.santa svg{overflow:visible}
+.bob{animation:bob .42s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 60%}
+@keyframes bob{from{transform:translateY(1.5px) rotate(2deg)}to{transform:translateY(-2px) rotate(-2deg)}}
+.leg{transform-box:fill-box;transform-origin:50% 0;animation:.42s ease-in-out infinite alternate}
+.legA{animation-name:swingA}.legB{animation-name:swingB}
+@keyframes swingA{from{transform:rotate(32deg)}to{transform:rotate(-28deg)}}
+@keyframes swingB{from{transform:rotate(-28deg)}to{transform:rotate(32deg)}}
+.dr2 .bob,.dr2 .leg{animation-delay:-.14s}
+.dr3 .bob,.dr3 .leg{animation-delay:-.28s}
 .drop{position:absolute;width:14px;height:12px;border-radius:2px;z-index:3;pointer-events:none}
 .drop::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#f3ead7}
 .drop::after{content:"";position:absolute;top:50%;left:0;right:0;height:3px;margin-top:-1.5px;background:#f3ead7}
@@ -130,7 +136,7 @@
 .lg{display:inline-block;width:10px;height:10px;border-radius:2px;background:#c9a14a;margin-right:5px;vertical-align:-1px}
 .hide{display:none!important}
 @media (max-width:520px){.cols{grid-template-columns:1fr}.sheet .coord{text-align:left}}
-@media (prefers-reduced-motion:reduce){.snow,.bulb,.door.next,.door.shake{animation:none}.door{transition:none}.santa{display:none}.deer{animation:none}}
+@media (prefers-reduced-motion:reduce){.snow,.bulb,.door.next,.door.shake{animation:none}.door{transition:none}.santa{display:none}.bob,.leg{animation:none}}
 </style>
 <div class="cal" id="cal">
   <svg class="garland" viewBox="0 0 640 44" preserveAspectRatio="none" aria-hidden="true">
@@ -141,22 +147,8 @@
     <circle class="bulb" cx="520" cy="20" r="5" fill="#e2c27a"/><circle class="bulb" cx="560" cy="26" r="5" fill="#d9534f"/><circle class="bulb" cx="600" cy="20" r="5" fill="#5b8cff"/>
   </svg>
   <div class="santa" id="santa" aria-hidden="true">
-    <svg viewBox="0 0 245 56" width="245" height="56">
-      <defs>
-        <g id="deerBody">
-          <g stroke="#5a3a1e" stroke-width="2" fill="none" stroke-linecap="round"><path d="M31 17 L27 7 M28 10 L23 8 M34 16 L36 5 M35 9 L40 6"/></g>
-          <ellipse cx="17" cy="30" rx="15" ry="7" fill="#8a5a32"/>
-          <ellipse cx="5" cy="27" rx="3" ry="2" fill="#f3ead7"/>
-          <g stroke="#8a5a32" stroke-width="3" stroke-linecap="round"><path d="M6 34 L1 44 M11 35 L9 45 M24 35 L29 44 M28 33 L34 42"/></g>
-          <path d="M27 27 Q31 22 34 21" stroke="#8a5a32" stroke-width="6" stroke-linecap="round" fill="none"/>
-          <circle cx="36" cy="20" r="5.5" fill="#8a5a32"/>
-          <circle cx="35.5" cy="18" r="1" fill="#1a1a1a"/>
-        </g>
-      </defs>
-      <path d="M58 27 Q120 31 228 28" stroke="#e2c27a" stroke-width="1.4" fill="none"/>
-      <g class="deer d1" transform="translate(100 0)"><use href="#deerBody"/><circle cx="41.5" cy="20.5" r="2" fill="#5a3a1e"/></g>
-      <g class="deer d2" transform="translate(147 0)"><use href="#deerBody"/><circle cx="41.5" cy="20.5" r="2" fill="#5a3a1e"/></g>
-      <g class="deer d3" transform="translate(194 0)"><use href="#deerBody"/><circle cx="41.5" cy="20.5" r="2.8" fill="#e03b3b"/></g>
+    <svg viewBox="0 0 245 58" width="245" height="58" id="sleigh">
+      <path d="M58 27 Q120 31 226 27" stroke="#e2c27a" stroke-width="1.4" fill="none"/>
       <circle cx="20" cy="19" r="9" fill="#8a5a32"/>
       <rect x="14" y="7" width="8" height="7" rx="1" fill="#2c6248"/><rect x="21" y="5" width="7" height="8" rx="1" fill="#c9a14a"/>
       <circle cx="35" cy="20" r="8.5" fill="#c0392b"/>
@@ -305,6 +297,22 @@ intro();refresh();
 const cal=$('cal');
 for(let i=0;i<18;i++){const s=document.createElement('i');s.className='ti ti-snowflake snow';s.setAttribute('aria-hidden','true');
  s.style.left=(Math.random()*100)+'%';s.style.fontSize=(9+Math.random()*9)+'px';s.style.animationDuration=(7+Math.random()*8)+'s';s.style.animationDelay=(-Math.random()*12)+'s';cal.appendChild(s);}
+/* Rennes : un groupe positionné (attribut transform) contient un groupe animé (CSS), pour que l'animation n'écrase pas la position */
+function deer(x,cls,nose){
+ return '<g transform="translate('+x+' 0)"><g class="'+cls+'"><g class="bob">'+
+  '<g stroke="#6e4626" stroke-width="3" stroke-linecap="round">'+
+   '<g class="leg legA"><path d="M7 33 L5 45"/></g><g class="leg legB"><path d="M12 34 L11 45"/></g>'+
+   '<g class="leg legB"><path d="M23 34 L24 45"/></g><g class="leg legA"><path d="M28 33 L30 44"/></g></g>'+
+  '<ellipse cx="17" cy="29" rx="15" ry="7" fill="#8a5a32"/>'+
+  '<ellipse cx="4" cy="26" rx="3" ry="2.2" fill="#f3ead7"/>'+
+  '<path d="M27 26 Q31 21 34 20" stroke="#8a5a32" stroke-width="6.5" stroke-linecap="round" fill="none"/>'+
+  '<g stroke="#5a3a1e" stroke-width="2" fill="none" stroke-linecap="round"><path d="M33 15 L29 5 M30 8 L25 6 M36 14 L38 3 M37 7 L42 4"/></g>'+
+  '<ellipse cx="37" cy="19" rx="6" ry="5" fill="#8a5a32"/>'+
+  '<circle cx="36.5" cy="17" r="1.1" fill="#1a1a1a"/>'+
+  '<circle cx="43" cy="20" r="'+(nose?2.8:2)+'" fill="'+(nose?'#e03b3b':'#5a3a1e')+'"/>'+
+  '<path d="M10 25 Q17 22 24 25" stroke="#c9a14a" stroke-width="2" fill="none"/>'+
+ '</g></g></g>';}
+$('sleigh').insertAdjacentHTML('beforeend',deer(98,'dr1',false)+deer(146,'dr2',false)+deer(194,'dr3',true));
 const santa=$('santa');
 const giftColors=['#c0392b','#2c6248','#c9a14a','#3e5e95','#8e44ad'];
 function dropGift(x,y){
