@@ -4,289 +4,92 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Audran — Technicien Informatique en Alternance | CV</title>
-  <meta name="description" content="CV d'Audran, étudiant en BTS SIO SISR au CFAI de Saint-Étienne. Technicien informatique en alternance : virtualisation, réseaux, cybersécurité et systèmes Windows.">
+  <meta name="description" content="CV d'Audran, étudiant en BTS SIO SISR, présenté en calendrier de l'Avent. Technicien informatique en alternance : virtualisation, réseaux, cybersécurité et systèmes Windows.">
   <meta name="author" content="Audran">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#05070f">
+  <meta name="theme-color" content="#14231c">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://audran3.github.io/Mon-CV-/">
-  <!-- Open Graph -->
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Audran — Technicien Informatique en Alternance">
   <meta property="og:description" content="Étudiant en BTS SIO SISR, à la recherche d'une alternance en tant que technicien informatique.">
   <meta property="og:url" content="https://audran3.github.io/Mon-CV-/">
   <meta property="og:locale" content="fr_FR">
   <meta property="profile:first_name" content="Audran">
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Audran — Technicien Informatique en Alternance">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { color-scheme: dark; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0b1410;
+      font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .page { width: min(760px, 100%); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    button { font-family: inherit; }
+    h1, h2, h3, h4, p { margin: 0; }
+  </style>
 </head>
 <body>
-
-  <!-- Bibliothèque d'icônes SVG (réutilisées via <use>) -->
-  <svg class="icon-sprite" aria-hidden="true" focusable="false">
-    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
-    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></symbol>
-    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
-    <symbol id="i-school" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 9v6"/></symbol>
-    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
-    <symbol id="i-lang" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
-    <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17l4-8h5l4 8M9.5 9L12 17l2.5-8M13 5h3"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
-    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
-    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
-  </svg>
-
-  <div class="console">
-
-    <!-- Barre supérieure -->
-    <header class="topbar">
-      <div class="topbar-title">
-        <svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg>
-        <span>Paramètres</span>
-      </div>
-      <div class="topbar-user">
-        <span class="avatar avatar-sm" aria-hidden="true">A</span>
-        <span>Audran</span>
-        <time class="clock" id="horloge" aria-label="Heure actuelle">--:--</time>
-      </div>
-    </header>
-
-    <main class="settings" id="accueil">
-
-      <!-- Colonne gauche : catégories -->
-      <div class="sidebar">
-        <div class="profile-head">
-          <span class="avatar" aria-hidden="true">A</span>
-          <div>
-            <h1 class="profile-name">Audran</h1>
-            <p class="profile-role">Technicien informatique en alternance</p>
-          </div>
-        </div>
-
-        <nav class="menu" aria-label="Catégories du CV">
-          <ul class="menu-list">
-            <li><a class="menu-item" href="#profil" data-target="profil"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span>Profil</span></a></li>
-            <li><a class="menu-item" href="#experience" data-target="experience"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg><span>Expérience</span></a></li>
-            <li><a class="menu-item" href="#formation" data-target="formation"><svg class="icon" aria-hidden="true"><use href="#i-school"/></svg><span>Formation</span></a></li>
-            <li><a class="menu-item" href="#competences" data-target="competences"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg><span>Compétences</span></a></li>
-            <li><a class="menu-item" href="#langues" data-target="langues"><svg class="icon" aria-hidden="true"><use href="#i-lang"/></svg><span>Langues</span></a></li>
-            <li><a class="menu-item" href="#interets" data-target="interets"><svg class="icon" aria-hidden="true"><use href="#i-bike"/></svg><span>Centres d'intérêt</span></a></li>
-            <li><a class="menu-item" href="#contact" data-target="contact"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>Contact</span></a></li>
-            <li><a class="menu-item" href="#systeme" data-target="systeme"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Système</span></a></li>
-          </ul>
-        </nav>
-      </div>
-
-      <!-- Colonne droite : détail -->
-      <div class="panels">
-
-        <section class="panel" id="profil" aria-labelledby="titre-profil">
-          <header class="panel-head">
-            <h2 id="titre-profil" class="panel-title">Profil</h2>
-            <p class="panel-sub">Informations sur l'utilisateur</p>
-          </header>
-          <ul class="options">
-            <li class="option" tabindex="-1"><span class="option-label">Nom</span><span class="option-value">Audran</span></li>
-            <li class="option" tabindex="-1"><span class="option-label">Âge</span><span class="option-value">18 ans</span></li>
-            <li class="option" tabindex="-1"><span class="option-label">Statut</span><span class="option-value">Étudiant en BTS SIO option SISR</span></li>
-            <li class="option" tabindex="-1"><span class="option-label">Établissement</span><span class="option-value">CFAI de Saint-Étienne</span></li>
-            <li class="option" tabindex="-1"><span class="option-label">Recherche</span><span class="option-value">Alternance — technicien informatique</span></li>
-            <li class="option" tabindex="-1"><span class="option-label">Disponibilité</span><span class="option-value">Septembre 2026</span></li>
-          </ul>
-          <p class="panel-note">Étudiant en <strong>BTS Informatique SIO</strong> option <strong>SISR</strong> au CFAI de Saint-Étienne, je recherche une <strong>alternance</strong> pour mettre à profit mes compétences en informatique et réseaux. Sérieux, motivé et autonome, j'aime apprendre et je souhaite développer mes compétences techniques au sein d'une équipe.</p>
-        </section>
-
-        <section class="panel" id="experience" aria-labelledby="titre-experience">
-          <header class="panel-head">
-            <h2 id="titre-experience" class="panel-title">Expérience</h2>
-            <p class="panel-sub">4 stages enregistrés</p>
-          </header>
-          <div class="options">
-            <details class="option option-entry">
-              <summary>
-                <span class="option-main"><span class="option-label">Desjoyaux <span class="tag">Stage</span></span><span class="option-hint">Virtualisation, switchs, Windows 11</span></span>
-                <span class="option-value">Oct. – Déc. 2025<svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></span>
-              </summary>
-              <ul class="entry-list">
-                <li>Création et préparation de machines virtuelles</li>
-                <li>Configuration de switchs</li>
-                <li>Installation et configuration de Windows 11</li>
-              </ul>
-            </details>
-            <details class="option option-entry">
-              <summary>
-                <span class="option-main"><span class="option-label">Police Nationale <span class="tag">Stage</span></span><span class="option-hint">Masterisation, imprimantes</span></span>
-                <span class="option-value">Mars – Juin 2024<svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></span>
-              </summary>
-              <ul class="entry-list">
-                <li>Masterisation de postes</li>
-                <li>Diagnostic et réparation d'imprimantes</li>
-              </ul>
-            </details>
-            <details class="option option-entry">
-              <summary>
-                <span class="option-main"><span class="option-label">IUT Saint-Étienne <span class="tag">Stage</span></span><span class="option-hint">Postes de travail, réseau</span></span>
-                <span class="option-value">Juin 2023<svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></span>
-              </summary>
-              <ul class="entry-list">
-                <li>Installation de postes de travail</li>
-                <li>Mise en réseau de postes</li>
-              </ul>
-            </details>
-            <details class="option option-entry">
-              <summary>
-                <span class="option-main"><span class="option-label">SDIS <span class="tag">Stage d'observation</span></span><span class="option-hint">Adressage IP</span></span>
-                <span class="option-value">Févr. 2023<svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></span>
-              </summary>
-              <ul class="entry-list">
-                <li>Configuration des adresses IP de postes</li>
-              </ul>
-            </details>
-          </div>
-        </section>
-
-        <section class="panel" id="formation" aria-labelledby="titre-formation">
-          <header class="panel-head">
-            <h2 id="titre-formation" class="panel-title">Formation</h2>
-            <p class="panel-sub">Parcours scolaire</p>
-          </header>
-          <div class="options">
-            <details class="option option-entry">
-              <summary>
-                <span class="option-main"><span class="option-label">BTS SIO option SISR <span class="tag tag-live">En cours</span></span><span class="option-hint">CFAI Saint-Étienne</span></span>
-                <span class="option-value">2026 – 2028<svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></span>
-              </summary>
-              <p class="entry-detail">Solutions d'Infrastructure, Systèmes et Réseaux</p>
-            </details>
-            <details class="option option-entry">
-              <summary>
-                <span class="option-main"><span class="option-label">Bac Pro CIEL <span class="tag">Obtenu</span></span><span class="option-hint">Lycée Pierre Desgranges</span></span>
-                <span class="option-value">2023 – 2026<svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></span>
-              </summary>
-              <p class="entry-detail">Cybersécurité, Informatique et Réseaux, Électronique — <strong>obtenu en 2026</strong></p>
-            </details>
-            <details class="option option-entry">
-              <summary>
-                <span class="option-main"><span class="option-label">Brevet des collèges <span class="tag">Mention Bien</span></span><span class="option-hint">Diplôme national</span></span>
-                <span class="option-value">2022<svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></span>
-              </summary>
-              <p class="entry-detail">Obtention avec la <strong>mention Bien</strong></p>
-            </details>
-          </div>
-        </section>
-
-        <section class="panel" id="competences" aria-labelledby="titre-competences">
-          <header class="panel-head">
-            <h2 id="titre-competences" class="panel-title">Compétences</h2>
-            <p class="panel-sub">Modules installés</p>
-          </header>
-          <h3 class="group-title">Informatique et réseaux</h3>
-          <ul class="options">
-            <li class="option" tabindex="-1"><span class="option-label">Virtualisation</span><span class="switch" aria-label="Activé"></span></li>
-            <li class="option" tabindex="-1"><span class="option-label">Réseaux : TCP/IP, commutateurs</span><span class="switch" aria-label="Activé"></span></li>
-            <li class="option" tabindex="-1"><span class="option-label">Configuration switch et routeur</span><span class="switch" aria-label="Activé"></span></li>
-            <li class="option" tabindex="-1"><span class="option-label">Bases de la cybersécurité</span><span class="switch" aria-label="Activé"></span></li>
-            <li class="option" tabindex="-1"><span class="option-label">Windows 10 / 11</span><span class="switch" aria-label="Activé"></span></li>
-          </ul>
-          <h3 class="group-title">Logiciels maîtrisés</h3>
-          <ul class="options">
-            <li class="option" tabindex="-1"><span class="option-label">Excel</span><span class="switch" aria-label="Activé"></span></li>
-            <li class="option" tabindex="-1"><span class="option-label">Word</span><span class="switch" aria-label="Activé"></span></li>
-            <li class="option" tabindex="-1"><span class="option-label">Windows 10 / 11</span><span class="switch" aria-label="Activé"></span></li>
-          </ul>
-        </section>
-
-        <section class="panel" id="langues" aria-labelledby="titre-langues">
-          <header class="panel-head">
-            <h2 id="titre-langues" class="panel-title">Langues</h2>
-            <p class="panel-sub">Langue du système : Français</p>
-          </header>
-          <ul class="options">
-            <li class="option" tabindex="-1">
-              <span class="option-label">Français</span>
-              <span class="option-value">
-                <span class="niveau-barre" role="img" aria-label="Français : niveau C2, maîtrise complète"><span class="niveau-fill" style="width: 100%"></span></span>
-                <span class="niveau-code" aria-hidden="true">C2</span>
-              </span>
-            </li>
-            <li class="option" tabindex="-1">
-              <span class="option-label">Espagnol</span>
-              <span class="option-value">
-                <span class="niveau-barre" role="img" aria-label="Espagnol : niveau B2, maîtrise autonome"><span class="niveau-fill" style="width: 75%"></span></span>
-                <span class="niveau-code" aria-hidden="true">B2</span>
-              </span>
-            </li>
-            <li class="option" tabindex="-1">
-              <span class="option-label">Anglais</span>
-              <span class="option-value">
-                <span class="niveau-barre" role="img" aria-label="Anglais : niveau A2+, maîtrise élémentaire"><span class="niveau-fill" style="width: 45%"></span></span>
-                <span class="niveau-code" aria-hidden="true">A2+</span>
-              </span>
-            </li>
-          </ul>
-        </section>
-
-        <section class="panel" id="interets" aria-labelledby="titre-interets">
-          <header class="panel-head">
-            <h2 id="titre-interets" class="panel-title">Centres d'intérêt</h2>
-            <p class="panel-sub">Activités hors ligne</p>
-          </header>
-          <ul class="options">
-            <li class="option" tabindex="-1"><span class="option-label">Vélo</span><span class="option-value">Compétition</span></li>
-            <li class="option" tabindex="-1"><span class="option-label">Natation</span><span class="option-value">Loisir</span></li>
-            <li class="option" tabindex="-1"><span class="option-label">Voyages</span><span class="option-value">Italie, Espagne, Angleterre</span></li>
-          </ul>
-        </section>
-
-        <section class="panel" id="contact" aria-labelledby="titre-contact">
-          <header class="panel-head">
-            <h2 id="titre-contact" class="panel-title">Contact</h2>
-            <p class="panel-sub">Disponible pour une alternance à partir de septembre 2026</p>
-          </header>
-          <address class="options">
-            <span class="option" tabindex="-1"><span class="option-label">Téléphone</span><span class="option-value">06 00 00 00 00</span></span>
-            <a class="option" href="mailto:prenom.nom@exemple.fr"><span class="option-label">Email</span><span class="option-value">prenom.nom@exemple.fr<svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></span></a>
-            <span class="option" tabindex="-1"><span class="option-label">Localisation</span><span class="option-value">Saint-Étienne, France</span></span>
-            <span class="option" tabindex="-1"><span class="option-label">Permis</span><span class="option-value">Permis B</span></span>
-          </address>
-          <div class="actions">
-            <a class="btn btn-primary" href="mailto:prenom.nom@exemple.fr">Envoyer un email</a>
-            <a class="btn btn-secondary" href="mon-cv.md" download>Télécharger le CV (.md)</a>
-          </div>
-        </section>
-
-        <section class="panel" id="systeme" aria-labelledby="titre-systeme">
-          <header class="panel-head">
-            <h2 id="titre-systeme" class="panel-title">Système</h2>
-            <p class="panel-sub">Informations sur ce site</p>
-          </header>
-          <div class="options">
-            <span class="option" tabindex="-1"><span class="option-label">Version du CV</span><span class="option-value"><span id="annee-courante">2026</span>.2</span></span>
-            <span class="option" tabindex="-1"><span class="option-label">Technologies</span><span class="option-value">HTML5, CSS3, JavaScript</span></span>
-            <a class="option" href="https://github.com/Audran3/Mon-CV-" target="_blank" rel="noopener"><span class="option-label">Dépôt GitHub</span><span class="option-value">Ouvrir<svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></span></a>
-            <a class="option" href="sitemap.xml"><span class="option-label">Plan du site</span><span class="option-value">Ouvrir<svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></span></a>
-          </div>
-        </section>
-
-      </div>
-    </main>
-
-    <!-- Barre d'aide (touches) -->
-    <footer class="hintbar">
-      <p class="hints" aria-hidden="true">
-        <span class="hint"><span class="key key-cross">✕</span>Sélectionner</span>
-        <span class="hint"><span class="key key-circle">○</span>Retour</span>
-        <span class="hint"><span class="key">↑↓</span>Naviguer</span>
-      </p>
-      <p class="copyright">© Audran — CV en HTML et Markdown</p>
-    </footer>
-
+<h1 class="sr-only">Audran — Technicien informatique en alternance</h1>
+<main class="page">
+<h2 class="sr-only">CV d'Audran présenté comme un calendrier de l'Avent : 24 cases, dont 8 dorées qui s'ouvrent sur une section du CV.</h2>
+<style>
+.cal{background:#14231c;border-radius:12px;padding:18px 18px 16px;color:#f3ead7;font-size:13px}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.ttl{font-size:20px;font-weight:500;color:#f3ead7}
+.sub{color:#b9c7bd;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.door{position:relative;aspect-ratio:1/1;border-radius:8px;background:#7a1f24;border:1px solid #9b2c32;color:#f3ead7;font-size:18px;font-weight:500;display:flex;align-items:center;justify-content:center;cursor:default;padding:0}
+.door:nth-child(3n){background:#1f4a35;border-color:#2c6248}
+.door.gift{background:#c9a14a;border-color:#e2c27a;color:#3b2a08;cursor:pointer}
+.door.gift:hover{background:#d8b360}
+.door.gift .ic{position:absolute;top:5px;right:6px;font-size:12px}
+.door.open{background:#f3ead7;border-color:#f3ead7;color:#7a1f24}
+.door.locked{opacity:.45}
+.panel{margin-top:14px;background:#f3ead7;color:#2a2416;border-radius:10px;padding:14px 16px;min-height:96px}
+.panel h3{color:#7a1f24;margin:0 0 6px;font-size:16px;font-weight:500}
+.panel ul{margin:0;padding-left:18px;line-height:1.6}
+.ft{display:flex;justify-content:space-between;margin-top:12px;color:#b9c7bd;font-size:12px}
+.lg{display:inline-block;width:10px;height:10px;border-radius:2px;background:#c9a14a;margin-right:5px;vertical-align:-1px}
+</style>
+<div class="cal">
+  <div class="hd">
+    <div><div class="ttl"><i class="ti ti-christmas-tree" aria-hidden="true"></i> Le calendrier d'Audran</div><div class="sub">Technicien informatique en alternance · BTS SIO SISR</div></div>
+    <div class="sub" id="jour"></div>
   </div>
-
-  <script src="script.js" defer></script>
+  <div class="grid" id="grid"></div>
+  <div class="panel" id="panel"><h3>Ouvre une case dorée</h3><p style="margin:0">Chaque case dorée cache une partie du CV. Les cases après aujourd'hui restent fermées, comme un vrai calendrier.</p></div>
+  <div class="ft"><span><span class="lg"></span>Case avec une section du CV</span><span>© Audran</span></div>
+</div>
+<script>
+const S={1:["Profil",["18 ans, étudiant BTS SIO SISR — CFAI Saint-Étienne","Sérieux, motivé, autonome","Recherche une alternance dès septembre 2026"]],
+3:["Expérience",["Desjoyaux — VM, switchs, Windows 11 (2025)","Police Nationale — masterisation, imprimantes (2024)","IUT Saint-Étienne — postes et réseau (2023)","SDIS — adressage IP (2023)"]],
+6:["Formation",["BTS SIO SISR — 2026-2028","Bac Pro CIEL — obtenu en 2026","Brevet — mention Bien (2022)"]],
+9:["Compétences",["Virtualisation","Réseaux TCP/IP, switch et routeur","Bases de la cybersécurité","Windows 10/11, Excel, Word"]],
+12:["Langues",["Français — C2","Espagnol — B2","Anglais — A2+"]],
+15:["Centres d'intérêt",["Vélo en compétition","Natation","Voyages : Italie, Espagne, Angleterre"]],
+18:["Contact",["Saint-Étienne · Permis B","prenom.nom@exemple.fr","Télécharger le CV (.md)"]],
+24:["Surprise du 24",["Disponible pour une alternance en septembre 2026 — à vous d'ouvrir la porte !"]]};
+const today=14, order=[7,1,19,12,3,22,9,15,5,24,11,18,2,16,6,21,13,4,20,8,17,10,23,14];
+document.getElementById('jour').textContent='Aujourd\'hui : '+today+' décembre';
+const g=document.getElementById('grid'), p=document.getElementById('panel');
+order.forEach(n=>{const b=document.createElement('button');b.className='door';b.textContent=n;
+ if(S[n]){b.classList.add('gift');const i=document.createElement('span');i.className='ic';i.textContent='★';b.appendChild(i);}
+ if(n>today&&!S[n])b.classList.add('locked');
+ b.setAttribute('aria-label','Case '+n+(S[n]?' : '+S[n][0]:''));
+ b.onclick=()=>{if(!S[n])return;document.querySelectorAll('.door.open').forEach(d=>d.classList.remove('open'));b.classList.add('open');
+  p.innerHTML='<h3>Case '+n+' · '+S[n][0]+'</h3><ul>'+S[n][1].map(x=>'<li>'+x+'</li>').join('')+'</ul>';};
+ g.appendChild(b);});
+</script>
+</main>
 </body>
 </html>
