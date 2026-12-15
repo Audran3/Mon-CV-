@@ -41,7 +41,7 @@
 <body>
 <h1 class="sr-only">Audran — Technicien informatique en alternance</h1>
 <main class="page">
-<h2 class="sr-only">CV d'Audran en calendrier de l'Avent décoré : les cases sont de petites portes qui pivotent en 3D sur leur charnière pour révéler une niche ; Père Noël, rennes et cadeaux passent sur le calendrier, avec des boutons pour tout débloquer, tout refermer et afficher le CV complet.</h2>
+<h2 class="sr-only">CV d'Audran en calendrier de l'Avent décoré : les cases sont de petites portes qui s'entrouvrent en 3D et se referment d'un clic ; Père Noël, rennes et cadeaux passent sur le calendrier, avec des boutons pour tout débloquer, tout refermer et afficher le CV complet.</h2>
 <style>
 .cal{position:relative;overflow:hidden;background:#14231c;border-radius:14px;padding:0 16px;color:#f3ead7;font-size:13px;border:3px solid #7a1f24;outline:2px solid #c9a14a;outline-offset:-8px}
 .garland{display:block;width:100%;height:44px}
@@ -81,15 +81,15 @@
 .grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:54px;grid-auto-flow:dense;gap:7px}
 
 /* Case = cadre fixe (slot) + niche (inside) + porte qui pivote (leaf) */
-.slot{position:relative;padding:0;border:0;background:none;perspective:700px;cursor:not-allowed;font:inherit;color:inherit}
+.slot{position:relative;padding:0;border:0;background:none;perspective:900px;cursor:not-allowed;font:inherit;color:inherit}
 .slot.w2{grid-column:span 2}.slot.h2{grid-row:span 2}.slot.big{grid-column:span 2;grid-row:span 2}
-.inside{position:absolute;inset:0;border-radius:8px;background:#0b1510;box-shadow:inset 0 3px 8px rgba(0,0,0,.8),inset 0 0 0 2px #2a3a30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#e2c27a;overflow:hidden}
-.inside i{font-size:22px}
-.slot.big .inside i{font-size:34px}
+.inside{position:absolute;inset:0;border-radius:8px;background:#0b1510;box-shadow:inset 0 3px 8px rgba(0,0,0,.8),inset 0 0 0 2px #2a3a30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#e2c27a;overflow:hidden;padding-left:22%}
+.inside i{font-size:20px}
+.slot.big .inside i{font-size:32px}
 .inside small{font-size:10px;color:#cdbb8a;letter-spacing:.03em;text-align:center;line-height:1.1;padding:0 3px}
 .slot.cv .inside{background:#2a1c08;box-shadow:inset 0 3px 10px rgba(0,0,0,.75),inset 0 0 0 2px #6b5220}
 .slot.cv .inside i{color:#ffd877}
-.leaf{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.3,1.35,.5,1);z-index:1}
+.leaf{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.3,1.3,.5,1);z-index:1}
 .face{position:absolute;inset:0;border-radius:8px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .front{background:#7a1f24;border:2px dashed #b9474d;color:#f3ead7;font-weight:500;font-size:18px}
 .slot.g .front{background:#1f4a35;border-color:#3d7a5a}
@@ -110,12 +110,13 @@
 
 .slot.wait .front{filter:brightness(.6) saturate(.7)}
 .slot.next,.slot.free,.slot.seen{cursor:pointer}
-.slot.next .lk,.slot.free .lk{display:none}
+.slot.next .lk,.slot.free .lk,.slot.seen .lk{display:none}
 .slot.next .leaf{animation:pulse 1.4s infinite;border-radius:8px}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(226,194,122,0)}50%{box-shadow:0 0 0 4px rgba(226,194,122,.85)}}
-.slot.next:hover .leaf,.slot.free:hover .leaf{transform:rotateY(-14deg)}
-.slot.seen .leaf{transform:rotateY(-112deg);animation:none}
-.slot.seen{z-index:3}
+.slot.next:hover .leaf,.slot.free:hover .leaf,.slot.seen:not(.open):hover .leaf{transform:rotateY(-12deg)}
+.slot.open .leaf{transform:rotateY(-68deg);animation:none}
+.slot.open:hover .leaf{transform:rotateY(-60deg)}
+.slot.seen:not(.open) .front{box-shadow:inset 0 0 0 2px rgba(255,227,154,.55)}
 .slot.cur .inside{box-shadow:inset 0 3px 8px rgba(0,0,0,.8),inset 0 0 0 2px #e2c27a}
 .slot.shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
@@ -125,6 +126,7 @@
 .panel h3{color:#7a1f24;margin:0 0 6px;font-size:16px;font-weight:500;display:flex;align-items:center;gap:8px}
 .panel ul{margin:0;padding-left:18px;line-height:1.6}
 .panel p{margin:0;line-height:1.6}
+.panel .hint{margin-top:8px;font-size:12px;color:#6b6352}
 .panel.pop{animation:pop .35s ease-out}
 @keyframes pop{from{transform:translateY(6px);opacity:.3}to{transform:none;opacity:1}}
 .tag{font-size:11px;padding:2px 8px;border-radius:999px;background:#c9a14a;color:#3b2a08}
@@ -187,7 +189,7 @@
       <div class="sub">Technicien informatique en alternance · BTS SIO SISR</div>
     </div>
     <div class="side">
-      <div class="cnt" id="cnt">0 / 24 cases ouvertes</div>
+      <div class="cnt" id="cnt">0 / 24 cases découvertes</div>
       <div class="btns">
         <button class="btn cream" id="cvb"><i class="ti ti-file-text" aria-hidden="true"></i>CV complet</button>
         <button class="btn gold" id="unl"><i class="ti ti-lock-open" aria-hidden="true"></i>Tout débloquer</button>
@@ -278,20 +280,21 @@ const $=id=>document.getElementById(id);
 const g=$('grid'),p=$('panel'),cnt=$('cnt'),unl=$('unl'),cvb=$('cvb'),calView=$('calView'),cvView=$('cvView'),cal=$('cal'),santa=$('santa');
 const holly='<svg class="holly" viewBox="0 0 46 34" aria-hidden="true"><ellipse cx="14" cy="14" rx="13" ry="6" fill="#2c6248" transform="rotate(-25 14 14)"/><ellipse cx="32" cy="14" rx="13" ry="6" fill="#1f4a35" transform="rotate(25 32 14)"/><circle cx="21" cy="20" r="4" fill="#c0392b"/><circle cx="27" cy="22" r="4" fill="#d9534f"/><circle cx="23" cy="26" r="4" fill="#a93226"/></svg>';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const doors={},seen=new Set();let unlocked=false,cvOn=false;
+const doors={},seen=new Set(),open=new Set();let unlocked=false,cvOn=false;
 function nextDoor(){for(let i=1;i<=24;i++)if(!seen.has(i))return i;return 0;}
 function setPanel(html){p.innerHTML=holly+html;p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop');}
-function intro(){setPanel('<h3>Commence par la case 1</h3><p>Les cases s\'ouvrent dans l\'ordre, de 1 à 24 : la case suivante brille. Pressé ? « Tout débloquer » permet de les ouvrir dans n\'importe quel ordre, et « CV complet » affiche tout le CV sur une seule page.</p>');}
-function refresh(){const nx=nextDoor();cnt.textContent=seen.size+' / 24 cases ouvertes';
- Object.entries(doors).forEach(([k,b])=>{k=+k;const s=seen.has(k);
-  b.classList.toggle('seen',s);b.classList.toggle('free',unlocked&&!s);b.classList.toggle('next',!unlocked&&k===nx);b.classList.toggle('wait',!unlocked&&!s&&k!==nx);
-  b.setAttribute('aria-label',s?'Revoir la case '+k:(unlocked||k===nx)?'Ouvrir la case '+k:'Case '+k+', fermée');});
+function intro(){setPanel('<h3>Commence par la case 1</h3><p>Les cases s\'ouvrent dans l\'ordre, de 1 à 24 : la case suivante brille. Clique sur une case ouverte pour la refermer. Pressé ? « Tout débloquer » permet de les ouvrir dans n\'importe quel ordre, et « CV complet » affiche tout le CV sur une seule page.</p>');}
+function refresh(){const nx=nextDoor();cnt.textContent=seen.size+' / 24 cases découvertes';
+ Object.entries(doors).forEach(([k,b])=>{k=+k;const s=seen.has(k),o=open.has(k);
+  b.classList.toggle('seen',s);b.classList.toggle('open',o);b.classList.toggle('free',unlocked&&!s);b.classList.toggle('next',!unlocked&&k===nx);b.classList.toggle('wait',!unlocked&&!s&&k!==nx);
+  b.setAttribute('aria-label',o?'Refermer la case '+k:s?'Rouvrir la case '+k:(unlocked||k===nx)?'Ouvrir la case '+k:'Case '+k+', fermée');});
  unl.classList.toggle('gold',!unlocked);unl.classList.toggle('done',unlocked);
  unl.innerHTML=unlocked?'<i class="ti ti-lock-open" aria-hidden="true"></i>Tout est débloqué':'<i class="ti ti-lock-open" aria-hidden="true"></i>Tout débloquer';}
 function show(n){document.querySelectorAll('.slot.cur').forEach(d=>d.classList.remove('cur'));doors[n].classList.add('cur');
  if(S[n]){setPanel('<h3>Case '+n+' · '+S[n][0]+' <span class="tag">CV</span></h3><ul>'+S[n][2].map(x=>'<li>'+x+'</li>').join('')+'</ul>');}
  else{setPanel('<h3>Case '+n+' · '+X[n][0]+' <span class="tag x">Bonus</span></h3><p></p>');p.querySelector('p').textContent=X[n][2];}
- if(seen.size===24)p.insertAdjacentHTML('beforeend','<p style="margin-top:8px;color:#7a1f24">Bravo, tu as ouvert tout le calendrier. Joyeux Noël !</p>');}
+ if(seen.size===24)p.insertAdjacentHTML('beforeend','<p style="margin-top:8px;color:#7a1f24">Bravo, tu as découvert tout le calendrier. Joyeux Noël !</p>');
+ p.insertAdjacentHTML('beforeend','<p class="hint">Clique à nouveau sur la case pour la refermer.</p>');}
 function sparkle(b){if(reduce)return;const r=b.getBoundingClientRect(),c=cal.getBoundingClientRect();
  const cx=r.left-c.left+r.width/2,cy=r.top-c.top+r.height/2;
  for(let i=0;i<12;i++){const s=document.createElement('span');s.className='spark';s.style.left=cx+'px';s.style.top=cy+'px';cal.appendChild(s);
@@ -304,8 +307,10 @@ order.forEach(n=>{
  b.innerHTML='<span class="inside" aria-hidden="true"><i class="ti '+ic+'"></i><small>'+lab+'</small></span>'+
   '<span class="leaf" aria-hidden="true"><span class="face front"><i class="ti ti-lock lk"></i><span class="n">'+n+'</span>'+(deco[n]&&!isCv?'<i class="ti '+deco[n]+' d"></i>':'')+'<span class="tab"></span></span><span class="face back"></span></span>';
  b.onclick=()=>{
-  if(seen.has(n)){show(n);return;}
-  if(unlocked||n===nextDoor()){seen.add(n);refresh();sparkle(b);show(n);return;}
+  if(open.has(n)){open.delete(n);b.classList.remove('cur');refresh();
+   setPanel('<h3>Case '+n+' refermée</h3><p>Tu peux la rouvrir quand tu veux, son contenu reste découvert.</p>');return;}
+  if(seen.has(n)){open.add(n);refresh();show(n);return;}
+  if(unlocked||n===nextDoor()){seen.add(n);open.add(n);refresh();sparkle(b);show(n);return;}
   b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
   setPanel('<h3>Pas si vite ! <span class="tag w">Fermée</span></h3><p>La case '+n+' s\'ouvrira après les autres. Ouvre d\'abord la case '+nextDoor()+', celle qui brille, utilise « Tout débloquer », ou lis directement le « CV complet ».</p>');
  };
@@ -319,7 +324,7 @@ cvb.onclick=()=>setCv(!cvOn);
 $('back').onclick=()=>setCv(false);
 unl.onclick=()=>{if(unlocked)return;unlocked=true;refresh();
  setPanel('<h3>Toutes les cases sont débloquées <span class="tag">Libre</span></h3><p>Ouvre les cases dans l\'ordre que tu veux. Les cases dorées contiennent le CV : Profil (1), Expérience (3), Formation (6), Compétences (9), Langues (12), Centres d\'intérêt (15), Contact (18) et la surprise du 24.</p>');};
-$('rst').onclick=()=>{seen.clear();unlocked=false;document.querySelectorAll('.slot.cur').forEach(d=>d.classList.remove('cur'));refresh();intro();};
+$('rst').onclick=()=>{seen.clear();open.clear();unlocked=false;document.querySelectorAll('.slot.cur').forEach(d=>d.classList.remove('cur'));refresh();intro();};
 intro();refresh();
 
 function deer(x,cls,nose){
