@@ -41,25 +41,28 @@
 <body>
 <h1 class="sr-only">Audran — Technicien informatique en alternance</h1>
 <main class="page">
-<h2 class="sr-only">CV d'Audran en calendrier de l'Avent décoré : 24 cases de tailles variées à ouvrir dans l'ordre, avec un bouton pour tout débloquer ; les 8 dorées contiennent une section du CV, les autres une astuce informatique ou une surprise de Noël.</h2>
+<h2 class="sr-only">CV d'Audran en calendrier de l'Avent décoré, avec des boutons pour tout débloquer, tout refermer, et afficher une version lisible du CV complet sur une seule page.</h2>
 <style>
 .cal{position:relative;overflow:hidden;background:#14231c;border-radius:14px;padding:0 16px;color:#f3ead7;font-size:13px;border:3px solid #7a1f24;outline:2px solid #c9a14a;outline-offset:-8px}
 .garland{display:block;width:100%;height:44px}
 .bulb{animation:blink 1.6s infinite}
 .bulb:nth-of-type(2n){animation-delay:.8s}
 @keyframes blink{50%{opacity:.35}}
-.snow{position:absolute;top:-20px;color:#ffffff;opacity:.75;animation:fall linear infinite;pointer-events:none}
-@keyframes fall{to{transform:translateY(780px) rotate(200deg)}}
+.snow{position:absolute;top:-20px;color:#ffffff;opacity:.75;animation:fall linear infinite;pointer-events:none;z-index:0}
+@keyframes fall{to{transform:translateY(900px) rotate(200deg)}}
 .hd{position:relative;display:flex;justify-content:space-between;align-items:flex-end;margin:0 4px 12px;gap:8px;flex-wrap:wrap}
 .ttl{font-size:21px;font-weight:500;color:#f3ead7;display:flex;align-items:center;gap:8px}
 .sub{color:#b9c7bd;font-size:12px}
-.side{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
 .cnt{color:#e2c27a;font-size:12px;white-space:nowrap}
-.btns{display:flex;gap:6px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .btn{background:transparent;border:1px solid #6f8a7b;color:#b9c7bd;border-radius:999px;font-size:11px;padding:3px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.btn:hover{border-color:#b9c7bd;color:#f3ead7}
 .btn.gold{background:#c9a14a;border-color:#e2c27a;color:#3b2a08;font-weight:500}
 .btn.gold:hover{background:#d8b360}
 .btn.done{background:transparent;border-color:#c9a14a;color:#e2c27a;cursor:default}
+.btn.cream{background:#f3ead7;border-color:#f3ead7;color:#7a1f24;font-weight:500}
+.btn.cream:hover{background:#ffffff}
 .holly{position:absolute;width:46px;height:34px;top:-14px;right:-6px}
 .grid{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:54px;grid-auto-flow:dense;gap:7px}
 .door{position:relative;border-radius:8px;background:#7a1f24;border:2px dashed #b9474d;color:#f3ead7;font-weight:500;display:flex;align-items:center;justify-content:center;padding:0;font-size:18px;overflow:hidden;cursor:not-allowed;transition:transform .15s,opacity .2s}
@@ -97,9 +100,29 @@
 .tag{font-size:11px;padding:2px 8px;border-radius:999px;background:#c9a14a;color:#3b2a08}
 .tag.x{background:#1f4a35;color:#e9f3ec}
 .tag.w{background:#7a1f24;color:#f3ead7}
-.ground{display:block;width:calc(100% + 32px);margin:10px -16px 0;height:58px}
+.sheet{position:relative;z-index:1;background:#fffdf7;color:#26231c;border-radius:10px;padding:22px 24px;border:2px solid #c9a14a;font-size:13.5px;line-height:1.55}
+.sheet .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;border-bottom:2px solid #7a1f24;padding-bottom:12px;margin-bottom:14px}
+.sheet h3.name{font-size:24px;color:#26231c;margin:0}
+.sheet .role{color:#7a1f24;font-weight:500}
+.sheet .coord{font-size:12.5px;color:#4a4436;text-align:right;line-height:1.6}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px}
+.sheet h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7a1f24;margin:14px 0 6px;font-weight:500}
+.sheet h4:first-child{margin-top:0}
+.it{margin-bottom:9px}
+.it b{font-weight:500}
+.it .dt{float:right;color:#6b6352;font-size:12px}
+.it ul{margin:2px 0 0;padding-left:17px;color:#4a4436}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{background:#f3ead7;border:1px solid #e2d3ae;border-radius:999px;padding:2px 9px;font-size:12px}
+.lang{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:12.5px}
+.lang span:first-child{width:62px}
+.bar{flex:1;height:6px;background:#ece3cd;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:#7a1f24}
+.ground{display:block;width:calc(100% + 32px);margin:10px -16px 0;height:58px;position:relative}
 .ft{position:absolute;bottom:8px;left:16px;right:16px;display:flex;justify-content:space-between;color:#3b4a42;font-size:12px}
 .lg{display:inline-block;width:10px;height:10px;border-radius:2px;background:#c9a14a;margin-right:5px;vertical-align:-1px}
+.hide{display:none!important}
+@media (max-width:520px){.cols{grid-template-columns:1fr}.sheet .coord{text-align:left}}
 @media (prefers-reduced-motion:reduce){.snow,.bulb,.door.next,.door.shake{animation:none}.door{transition:none}}
 </style>
 <div class="cal" id="cal">
@@ -118,13 +141,55 @@
     <div class="side">
       <div class="cnt" id="cnt">0 / 24 cases ouvertes</div>
       <div class="btns">
+        <button class="btn cream" id="cvb"><i class="ti ti-file-text" aria-hidden="true"></i>CV complet</button>
         <button class="btn gold" id="unl"><i class="ti ti-lock-open" aria-hidden="true"></i>Tout débloquer</button>
         <button class="btn" id="rst"><i class="ti ti-refresh" aria-hidden="true"></i>Tout refermer</button>
       </div>
     </div>
   </div>
-  <div class="grid" id="grid"></div>
-  <div class="panel" id="panel"></div>
+
+  <div id="calView">
+    <div class="grid" id="grid"></div>
+    <div class="panel" id="panel"></div>
+  </div>
+
+  <div id="cvView" class="hide">
+    <article class="sheet" aria-label="CV complet d'Audran">
+      <div class="top">
+        <div><h3 class="name">Audran</h3><div class="role">Technicien informatique en alternance</div><div style="color:#4a4436;font-size:12.5px">BTS SIO option SISR — CFAI de Saint-Étienne</div></div>
+        <div class="coord">06 00 00 00 00<br>prenom.nom@exemple.fr<br>Saint-Étienne, France · Permis B</div>
+      </div>
+      <div class="cols">
+        <div>
+          <h4>Profil</h4>
+          <p style="margin:0 0 4px">18 ans, étudiant en BTS SIO option SISR, je recherche une alternance à partir de septembre 2026 pour mettre à profit mes compétences en informatique et réseaux. Sérieux, motivé et autonome.</p>
+          <h4>Expérience</h4>
+          <div class="it"><span class="dt">Oct. – Déc. 2025</span><b>Desjoyaux</b> · Stage<ul><li>Création et préparation de machines virtuelles</li><li>Configuration de switchs</li><li>Installation et configuration de Windows 11</li></ul></div>
+          <div class="it"><span class="dt">Mars – Juin 2024</span><b>Police Nationale</b> · Stage<ul><li>Masterisation de postes</li><li>Diagnostic et réparation d'imprimantes</li></ul></div>
+          <div class="it"><span class="dt">Juin 2023</span><b>IUT Saint-Étienne</b> · Stage<ul><li>Installation et mise en réseau de postes</li></ul></div>
+          <div class="it"><span class="dt">Févr. 2023</span><b>SDIS</b> · Stage d'observation<ul><li>Configuration des adresses IP de postes</li></ul></div>
+          <h4>Formation</h4>
+          <div class="it"><span class="dt">2026 – 2028</span><b>BTS SIO option SISR</b> — CFAI Saint-Étienne</div>
+          <div class="it"><span class="dt">2023 – 2026</span><b>Bac Pro CIEL</b> — Lycée Pierre Desgranges, obtenu</div>
+          <div class="it"><span class="dt">2022</span><b>Brevet des collèges</b> — mention Bien</div>
+        </div>
+        <div>
+          <h4>Compétences</h4>
+          <div class="chips"><span class="chip">Virtualisation</span><span class="chip">TCP/IP, commutateurs</span><span class="chip">Switch et routeur</span><span class="chip">Bases cybersécurité</span><span class="chip">Windows 10 / 11</span><span class="chip">Excel</span><span class="chip">Word</span></div>
+          <h4>Langues</h4>
+          <div class="lang"><span>Français</span><span class="bar"><i style="width:100%"></i></span><span>C2</span></div>
+          <div class="lang"><span>Espagnol</span><span class="bar"><i style="width:75%"></i></span><span>B2</span></div>
+          <div class="lang"><span>Anglais</span><span class="bar"><i style="width:45%"></i></span><span>A2+</span></div>
+          <h4>Centres d'intérêt</h4>
+          <div style="color:#4a4436">Vélo (compétition)<br>Natation<br>Voyages : Italie, Espagne, Angleterre</div>
+          <h4>Disponibilité</h4>
+          <div style="color:#4a4436">Alternance dès septembre 2026</div>
+        </div>
+      </div>
+    </article>
+    <div style="display:flex;justify-content:center;margin-top:12px"><button class="btn gold" id="back"><i class="ti ti-arrow-left" aria-hidden="true"></i>Retour au calendrier</button></div>
+  </div>
+
   <svg class="ground" viewBox="0 0 640 58" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 30 Q60 14 130 26 T270 22 T420 28 T560 18 T640 26 V58 H0Z" fill="#eef3f0"/>
     <g fill="#1f4a35"><path d="M40 30 L52 6 L64 30Z"/><path d="M60 32 L68 16 L76 32Z"/><path d="M570 26 L584 0 L598 26Z"/><path d="M596 28 L604 12 L612 28Z"/></g>
@@ -161,11 +226,12 @@ const size={24:'big',1:'big',12:'big',6:'w2',18:'w2',9:'w2',15:'w2',3:'h2',20:'h
 const tint={2:'g',5:'b',8:'g',11:'b',14:'g',16:'b',19:'g',22:'b',23:'g',10:'g',13:'b'};
 const deco={5:'ti-snowflake',16:'ti-bell',22:'ti-candle',11:'ti-gift',8:'ti-star'};
 const order=[24,7,1,19,'tree',12,3,22,9,15,5,11,18,2,16,6,21,13,4,20,'gift',8,17,10,23,14];
-const g=document.getElementById('grid'),p=document.getElementById('panel'),cnt=document.getElementById('cnt'),unl=document.getElementById('unl');
+const $=id=>document.getElementById(id);
+const g=$('grid'),p=$('panel'),cnt=$('cnt'),unl=$('unl'),cvb=$('cvb'),calView=$('calView'),cvView=$('cvView');
 const holly='<svg class="holly" viewBox="0 0 46 34" aria-hidden="true"><ellipse cx="14" cy="14" rx="13" ry="6" fill="#2c6248" transform="rotate(-25 14 14)"/><ellipse cx="32" cy="14" rx="13" ry="6" fill="#1f4a35" transform="rotate(25 32 14)"/><circle cx="21" cy="20" r="4" fill="#c0392b"/><circle cx="27" cy="22" r="4" fill="#d9534f"/><circle cx="23" cy="26" r="4" fill="#a93226"/></svg>';
 const doors={},seen=new Set();let unlocked=false;
 function nextDoor(){for(let i=1;i<=24;i++)if(!seen.has(i))return i;return 0;}
-function intro(){p.innerHTML=holly+'<h3>Commence par la case 1</h3><p>Les cases s\'ouvrent dans l\'ordre, de 1 à 24 : la case suivante brille. Pressé ? Le bouton « Tout débloquer » permet de les ouvrir dans n\'importe quel ordre. Les cases dorées avec un ruban cachent une partie du CV.</p>';}
+function intro(){p.innerHTML=holly+'<h3>Commence par la case 1</h3><p>Les cases s\'ouvrent dans l\'ordre, de 1 à 24 : la case suivante brille. Pressé ? « Tout débloquer » permet de les ouvrir dans n\'importe quel ordre, et « CV complet » affiche tout le CV sur une seule page.</p>';}
 function refresh(){const nx=nextDoor();cnt.textContent=seen.size+' / 24 cases ouvertes';
  Object.entries(doors).forEach(([k,b])=>{k=+k;const s=seen.has(k);
   b.classList.toggle('seen',s);b.classList.toggle('free',unlocked&&!s);b.classList.toggle('next',!unlocked&&k===nx);b.classList.toggle('wait',!unlocked&&!s&&k!==nx);
@@ -184,14 +250,20 @@ order.forEach(n=>{
   if(seen.has(n)){show(n);return;}
   if(unlocked||n===nextDoor()){seen.add(n);refresh();show(n);return;}
   b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
-  p.innerHTML=holly+'<h3>Pas si vite ! <span class="tag w">Fermée</span></h3><p>La case '+n+' s\'ouvrira après les autres. Ouvre d\'abord la case '+nextDoor()+', celle qui brille, ou utilise « Tout débloquer ».</p>';
+  p.innerHTML=holly+'<h3>Pas si vite ! <span class="tag w">Fermée</span></h3><p>La case '+n+' s\'ouvrira après les autres. Ouvre d\'abord la case '+nextDoor()+', celle qui brille, utilise « Tout débloquer », ou lis directement le « CV complet ».</p>';
  };
  doors[n]=b;g.appendChild(b);});
+function setCv(on){calView.classList.toggle('hide',on);cvView.classList.toggle('hide',!on);
+ cvb.innerHTML=on?'<i class="ti ti-calendar" aria-hidden="true"></i>Calendrier':'<i class="ti ti-file-text" aria-hidden="true"></i>CV complet';
+ unl.classList.toggle('hide',on);$('rst').classList.toggle('hide',on);cnt.classList.toggle('hide',on);}
+let cvOn=false;
+cvb.onclick=()=>{cvOn=!cvOn;setCv(cvOn);};
+$('back').onclick=()=>{cvOn=false;setCv(false);};
 unl.onclick=()=>{if(unlocked)return;unlocked=true;refresh();
  p.innerHTML=holly+'<h3>Toutes les cases sont débloquées <span class="tag">Libre</span></h3><p>Ouvre les cases dans l\'ordre que tu veux. Les cases dorées contiennent le CV : Profil (1), Expérience (3), Formation (6), Compétences (9), Langues (12), Centres d\'intérêt (15), Contact (18) et la surprise du 24.</p>';};
-document.getElementById('rst').onclick=()=>{seen.clear();unlocked=false;document.querySelectorAll('.door.cur').forEach(d=>d.classList.remove('cur'));refresh();intro();};
+$('rst').onclick=()=>{seen.clear();unlocked=false;document.querySelectorAll('.door.cur').forEach(d=>d.classList.remove('cur'));refresh();intro();};
 intro();refresh();
-const cal=document.getElementById('cal');
+const cal=$('cal');
 for(let i=0;i<18;i++){const s=document.createElement('i');s.className='ti ti-snowflake snow';s.setAttribute('aria-hidden','true');
  s.style.left=(Math.random()*100)+'%';s.style.fontSize=(9+Math.random()*9)+'px';s.style.animationDuration=(7+Math.random()*8)+'s';s.style.animationDelay=(-Math.random()*12)+'s';cal.appendChild(s);}
 </script>
