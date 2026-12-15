@@ -41,7 +41,7 @@
 <body>
 <h1 class="sr-only">Audran — Technicien informatique en alternance</h1>
 <main class="page">
-<h2 class="sr-only">CV d'Audran en calendrier de l'Avent décoré, avec un Père Noël et trois rennes au galop qui passent toutes les 45 secondes en lâchant des cadeaux, et des boutons pour tout débloquer, tout refermer et afficher le CV complet.</h2>
+<h2 class="sr-only">CV d'Audran en calendrier de l'Avent décoré, avec un Père Noël et trois rennes au galop qui passent sur le calendrier toutes les 45 secondes en lâchant des cadeaux, et des boutons pour tout débloquer, tout refermer et afficher le CV complet.</h2>
 <style>
 .cal{position:relative;overflow:hidden;background:#14231c;border-radius:14px;padding:0 16px;color:#f3ead7;font-size:13px;border:3px solid #7a1f24;outline:2px solid #c9a14a;outline-offset:-8px}
 .garland{display:block;width:100%;height:44px}
@@ -284,12 +284,14 @@ order.forEach(n=>{
   p.innerHTML=holly+'<h3>Pas si vite ! <span class="tag w">Fermée</span></h3><p>La case '+n+' s\'ouvrira après les autres. Ouvre d\'abord la case '+nextDoor()+', celle qui brille, utilise « Tout débloquer », ou lis directement le « CV complet ».</p>';
  };
  doors[n]=b;g.appendChild(b);});
-function setCv(on){calView.classList.toggle('hide',on);cvView.classList.toggle('hide',!on);
- cvb.innerHTML=on?'<i class="ti ti-calendar" aria-hidden="true"></i>Calendrier':'<i class="ti ti-file-text" aria-hidden="true"></i>CV complet';
- unl.classList.toggle('hide',on);$('rst').classList.toggle('hide',on);cnt.classList.toggle('hide',on);}
+/* Vue CV : le Père Noël disparaît et les cadeaux en vol sont retirés */
 let cvOn=false;
-cvb.onclick=()=>{cvOn=!cvOn;setCv(cvOn);};
-$('back').onclick=()=>{cvOn=false;setCv(false);};
+function setCv(on){cvOn=on;calView.classList.toggle('hide',on);cvView.classList.toggle('hide',!on);
+ cvb.innerHTML=on?'<i class="ti ti-calendar" aria-hidden="true"></i>Calendrier':'<i class="ti ti-file-text" aria-hidden="true"></i>CV complet';
+ unl.classList.toggle('hide',on);$('rst').classList.toggle('hide',on);cnt.classList.toggle('hide',on);
+ if(on){$('santa').style.opacity=0;document.querySelectorAll('.drop').forEach(d=>d.remove());}}
+cvb.onclick=()=>setCv(!cvOn);
+$('back').onclick=()=>setCv(false);
 unl.onclick=()=>{if(unlocked)return;unlocked=true;refresh();
  p.innerHTML=holly+'<h3>Toutes les cases sont débloquées <span class="tag">Libre</span></h3><p>Ouvre les cases dans l\'ordre que tu veux. Les cases dorées contiennent le CV : Profil (1), Expérience (3), Formation (6), Compétences (9), Langues (12), Centres d\'intérêt (15), Contact (18) et la surprise du 24.</p>';};
 $('rst').onclick=()=>{seen.clear();unlocked=false;document.querySelectorAll('.door.cur').forEach(d=>d.classList.remove('cur'));refresh();intro();};
@@ -324,7 +326,7 @@ function dropGift(x,y){
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  const FLY=10000,PERIOD=45000,SW=245;let t0=null,lastDrop=0;
  function frame(ts){if(t0===null)t0=ts;const W=cal.clientWidth,e=(ts-t0)%PERIOD;
-  if(e<FLY){const k=e/FLY,x=-SW-10+(W+SW+30)*k,y=46+Math.sin(k*Math.PI*5)*6;
+  if(e<FLY&&!cvOn){const k=e/FLY,x=-SW-10+(W+SW+30)*k,y=46+Math.sin(k*Math.PI*5)*6;
    santa.style.opacity=1;santa.style.transform='translate('+x+'px,'+y+'px)';
    if(ts-lastDrop>650&&x>10&&x<W-40){lastDrop=ts;dropGift(x+26,y+20);}}
   else santa.style.opacity=0;
