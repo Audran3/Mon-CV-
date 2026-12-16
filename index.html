@@ -168,7 +168,24 @@
 .ft{position:absolute;bottom:8px;left:16px;right:16px;display:flex;justify-content:space-between;color:#3b4a42;font-size:12px}
 .lg{display:inline-block;width:10px;height:10px;border-radius:2px;background:#c9a14a;margin-right:5px;vertical-align:-1px}
 .hide{display:none!important}
+.sheet-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sheet-actions .btn{font-size:12px;padding:5px 12px}
+.sheet-actions .btn[disabled]{opacity:.7;cursor:progress}
+.pdf-mode{border:0!important;border-radius:0!important}
 @media (max-width:520px){.cols{grid-template-columns:1fr}.sheet .coord{text-align:left}.inside small{display:none}}
+/* Impression : uniquement le CV complet, sur fond blanc */
+@media print{
+  @page{size:A4;margin:12mm}
+  html,body{background:#fff!important}
+  body{padding:0!important;display:block!important;min-height:0!important}
+  .page{width:auto!important}
+  .cal{border:0!important;outline:0!important;background:#fff!important;padding:0!important;overflow:visible!important;border-radius:0!important}
+  .garland,.santa,.hd,#calView,.ground,.ft,.snow,.drop,.spark,.sheet-actions{display:none!important}
+  #cvView{display:block!important}
+  .sheet{border:0!important;border-radius:0!important;padding:0!important;font-size:11pt}
+  .it{break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 @media (prefers-reduced-motion:reduce){.snow,.bulb,.slot.next .leaf,.slot.shake,.bob,.leg,.panel.pop{animation:none}.leaf{transition:none}.santa{display:none}}
 </style>
 <div class="cal" id="cal">
@@ -253,7 +270,11 @@
         </div>
       </div>
     </article>
-    <div style="display:flex;justify-content:center;margin-top:12px"><button class="btn gold" id="back"><i class="ti ti-arrow-left" aria-hidden="true"></i>Retour au calendrier</button></div>
+    <div class="sheet-actions">
+      <button class="btn cream" id="pdf"><i class="ti ti-file-download" aria-hidden="true"></i>Télécharger en PDF</button>
+      <button class="btn cream" id="print"><i class="ti ti-printer" aria-hidden="true"></i>Imprimer</button>
+      <button class="btn gold" id="back"><i class="ti ti-arrow-left" aria-hidden="true"></i>Retour au calendrier</button>
+    </div>
   </div>
 
   <svg class="ground" viewBox="0 0 640 58" preserveAspectRatio="none" aria-hidden="true">
@@ -389,6 +410,28 @@ function setCv(on){cvOn=on;calView.classList.toggle('hide',on);cvView.classList.
  if(on){santa.style.opacity=0;document.querySelectorAll('.drop,.spark').forEach(d=>d.remove());}}
 cvb.onclick=()=>setCv(!cvOn);
 $('back').onclick=()=>setCv(false);
+
+/* ---------- CV complet : impression et PDF ---------- */
+$('print').onclick=()=>window.print();
+function loadHtml2pdf(){
+ if(window.html2pdf)return Promise.resolve(window.html2pdf);
+ return new Promise((res,rej)=>{const s=document.createElement('script');
+  s.src='https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js';
+  s.onload=()=>window.html2pdf?res(window.html2pdf):rej(new Error('html2pdf indisponible'));
+  s.onerror=()=>rej(new Error('Chargement impossible'));document.head.appendChild(s);});}
+$('pdf').onclick=async()=>{
+ const b=$('pdf'),label=b.innerHTML,sheet=document.querySelector('.sheet');
+ b.disabled=true;b.innerHTML='<i class="ti ti-loader-2" aria-hidden="true"></i>Création du PDF…';
+ try{
+  const h2p=await loadHtml2pdf();
+  sheet.classList.add('pdf-mode');
+  await h2p().set({margin:[10,10,10,10],filename:'CV-Audran.pdf',image:{type:'jpeg',quality:.98},
+   html2canvas:{scale:2,backgroundColor:'#fffdf7',useCORS:true},
+   jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','avoid-all']}}).from(sheet).save();
+ }catch(e){
+  alert('Le PDF n\'a pas pu être créé. Utilise « Imprimer » puis choisis « Enregistrer au format PDF ».');
+ }finally{sheet.classList.remove('pdf-mode');b.disabled=false;b.innerHTML=label;}
+};
 unl.onclick=()=>{if(unlocked)return;unlocked=true;refresh();
  setPanel('<h3>Toutes les cases sont débloquées <span class="tag">Libre</span></h3><p>Ouvre les cases dans l\'ordre que tu veux. Les cases dorées contiennent le CV : Profil (1), Expérience (3), Formation (6), Compétences (9), Langues (12), Centres d\'intérêt (15), Contact (18) et la surprise du 24.</p>');};
 $('rst').onclick=()=>{seen.clear();open.clear();unlocked=false;document.querySelectorAll('.slot.cur').forEach(d=>d.classList.remove('cur'));refresh();intro();};
