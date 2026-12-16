@@ -1,477 +1,142 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Audran — Technicien Informatique en Alternance | CV</title>
-  <meta name="description" content="CV d'Audran, étudiant en BTS SIO SISR, présenté en calendrier de l'Avent. Technicien informatique en alternance : virtualisation, réseaux, cybersécurité et systèmes Windows.">
+  <title>Audran — Technicien informatique en alternance (BTS SIO SISR) | CV</title>
+  <meta name="description" content="CV d'Audran, étudiant en BTS SIO SISR, à la recherche d'une alternance de technicien informatique : virtualisation, réseaux, cybersécurité et systèmes Windows.">
   <meta name="author" content="Audran">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#14231c">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://audran3.github.io/Mon-CV-/">
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="Audran — Technicien Informatique en Alternance">
+  <meta property="og:title" content="Audran — Technicien informatique en alternance">
   <meta property="og:description" content="Étudiant en BTS SIO SISR, à la recherche d'une alternance en tant que technicien informatique.">
   <meta property="og:url" content="https://audran3.github.io/Mon-CV-/">
   <meta property="og:locale" content="fr_FR">
   <meta property="profile:first_name" content="Audran">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Audran — Technicien Informatique en Alternance">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    html { color-scheme: dark; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: #0b1410;
-      font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-      display: flex;
-      justify-content: center;
-      padding: 24px 16px;
-    }
-    .page { width: min(760px, 100%); }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-    button { font-family: inherit; }
-    h1, h2, h3, h4, p { margin: 0; }
-  </style>
+  <meta name="twitter:title" content="Audran — Technicien informatique en alternance">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Icônes : chargement non bloquant -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"></noscript>
+  <script>document.documentElement.className = 'js';</script>
+  <script src="js/app.js" defer></script>
 </head>
 <body>
-<h1 class="sr-only">Audran — Technicien informatique en alternance</h1>
-<main class="page">
-<h2 class="sr-only">CV d'Audran en calendrier de l'Avent décoré : les cases sont de petites portes qui s'entrouvrent en 3D et se referment d'un clic ; Père Noël, rennes et cadeaux passent sur le calendrier, avec des boutons pour tout débloquer, tout refermer, afficher le CV complet, et un mode compétition chronométré : ouvrir les 24 cases dans l'ordre le plus vite possible.</h2>
-<style>
-.cal{position:relative;overflow:hidden;background:#14231c;border-radius:14px;padding:0 16px;color:#f3ead7;font-size:13px;border:3px solid #7a1f24;outline:2px solid #c9a14a;outline-offset:-8px}
-.garland{display:block;width:100%;height:44px}
-.bulb{animation:blink 1.6s infinite}
-.bulb:nth-of-type(2n){animation-delay:.8s}
-@keyframes blink{50%{opacity:.35}}
-.snow{position:absolute;top:-20px;color:#ffffff;opacity:.75;animation:fall linear infinite;pointer-events:none;z-index:0}
-@keyframes fall{to{transform:translateY(900px) rotate(200deg)}}
-.santa{position:absolute;top:0;left:0;width:245px;height:58px;z-index:6;pointer-events:none;opacity:0}
-.santa svg{overflow:visible}
-.bob{animation:bob .42s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 60%}
-@keyframes bob{from{transform:translateY(1.5px) rotate(2deg)}to{transform:translateY(-2px) rotate(-2deg)}}
-.leg{transform-box:fill-box;transform-origin:50% 0;animation:.42s ease-in-out infinite alternate}
-.legA{animation-name:swingA}.legB{animation-name:swingB}
-@keyframes swingA{from{transform:rotate(32deg)}to{transform:rotate(-28deg)}}
-@keyframes swingB{from{transform:rotate(-28deg)}to{transform:rotate(32deg)}}
-.dr2 .bob,.dr2 .leg{animation-delay:-.14s}
-.dr3 .bob,.dr3 .leg{animation-delay:-.28s}
-.drop{position:absolute;width:14px;height:12px;border-radius:2px;z-index:5;pointer-events:none}
-.drop::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#f3ead7}
-.drop::after{content:"";position:absolute;top:50%;left:0;right:0;height:3px;margin-top:-1.5px;background:#f3ead7}
-.spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe39a;pointer-events:none;z-index:5}
-.hd{position:relative;display:flex;justify-content:space-between;align-items:flex-end;margin:0 4px 12px;gap:8px;flex-wrap:wrap}
-.ttl{font-size:21px;font-weight:500;color:#f3ead7;display:flex;align-items:center;gap:8px}
-.sub{color:#b9c7bd;font-size:12px}
-.side{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
-.cnt{color:#e2c27a;font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:5px}
-.cnt.chrono{font-size:17px;font-variant-numeric:tabular-nums;color:#ffe39a}
-.best{font-size:11px;color:#b9c7bd}
-.btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.btn{background:transparent;border:1px solid #6f8a7b;color:#b9c7bd;border-radius:999px;font-size:11px;padding:3px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
-.btn:hover{border-color:#b9c7bd;color:#f3ead7}
-.btn.gold{background:#c9a14a;border-color:#e2c27a;color:#3b2a08;font-weight:500}
-.btn.gold:hover{background:#d8b360}
-.btn.done{background:transparent;border-color:#c9a14a;color:#e2c27a;cursor:default}
-.btn.cream{background:#f3ead7;border-color:#f3ead7;color:#7a1f24;font-weight:500}
-.btn.cream:hover{background:#ffffff}
-.btn.red{background:#9b2c32;border-color:#c0474d;color:#fff;font-weight:500}
-.btn.red:hover{background:#b3363d}
-.holly{position:absolute;width:46px;height:34px;top:-14px;right:-6px}
-.grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:54px;grid-auto-flow:dense;gap:7px}
-
-/* Case = cadre fixe (slot) + niche (inside) + porte qui pivote (leaf) */
-.slot{position:relative;padding:0;border:0;background:none;perspective:900px;cursor:not-allowed;font:inherit;color:inherit}
-.slot.w2{grid-column:span 2}.slot.h2{grid-row:span 2}.slot.big{grid-column:span 2;grid-row:span 2}
-.inside{position:absolute;inset:0;border-radius:8px;background:#0b1510;box-shadow:inset 0 3px 8px rgba(0,0,0,.8),inset 0 0 0 2px #2a3a30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#e2c27a;overflow:hidden;padding-left:22%}
-.inside i{font-size:20px}
-.slot.big .inside i{font-size:32px}
-.inside small{font-size:10px;color:#cdbb8a;letter-spacing:.03em;text-align:center;line-height:1.1;padding:0 3px}
-.slot.cv .inside{background:#2a1c08;box-shadow:inset 0 3px 10px rgba(0,0,0,.75),inset 0 0 0 2px #6b5220}
-.slot.cv .inside i{color:#ffd877}
-.leaf{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.3,1.3,.5,1);z-index:1}
-.comp .leaf{transition-duration:.4s}
-.face{position:absolute;inset:0;border-radius:8px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.front{background:#7a1f24;border:2px dashed #b9474d;color:#f3ead7;font-weight:500;font-size:18px}
-.slot.g .front{background:#1f4a35;border-color:#3d7a5a}
-.slot.b .front{background:#203a63;border-color:#3e5e95}
-.slot.big .front{font-size:34px}
-.slot.cv .front{background:#c9a14a;border:2px solid #e2c27a;color:#3b2a08}
-.slot.cv .front::before,.slot.cv .front::after{content:"";position:absolute;background:#9b2c32}
-.slot.cv .front::before{left:50%;top:0;bottom:0;width:8px;transform:translateX(-50%)}
-.slot.cv .front::after{top:50%;left:0;right:0;height:8px;transform:translateY(-50%)}
-.front .n{position:relative;z-index:1}
-.slot.cv .front .n{background:#f3ead7;color:#7a1f24;border-radius:999px;min-width:30px;padding:2px 7px;font-size:15px}
-.slot.cv.big .front .n{font-size:24px;min-width:44px}
-.front .d{position:absolute;bottom:4px;right:5px;font-size:13px;opacity:.8}
-.front .lk{position:absolute;top:4px;left:5px;font-size:12px;opacity:.7;z-index:1}
-.front .tab{position:absolute;right:3px;top:50%;width:5px;height:16px;margin-top:-8px;border-radius:3px;background:rgba(255,255,255,.35)}
-.back{transform:rotateY(180deg);background:#d8c8a0;border:2px solid #bfae84;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.04) 0 2px,transparent 2px 6px)}
-.back::after{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:2px;background:rgba(0,0,0,.12)}
-
-.slot.wait .front{filter:brightness(.6) saturate(.7)}
-.slot.next,.slot.free,.slot.seen{cursor:pointer}
-.slot.next .lk,.slot.free .lk,.slot.seen .lk{display:none}
-.slot.next .leaf{animation:pulse 1.4s infinite;border-radius:8px}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(226,194,122,0)}50%{box-shadow:0 0 0 4px rgba(226,194,122,.85)}}
-.slot.next:hover .leaf,.slot.free:hover .leaf,.slot.seen:not(.open):hover .leaf{transform:rotateY(-12deg)}
-.slot.open .leaf{transform:rotateY(-68deg);animation:none}
-.slot.open:hover .leaf{transform:rotateY(-60deg)}
-.comp .slot.open{cursor:default}
-.comp .slot.open:hover .leaf{transform:rotateY(-68deg)}
-.slot.seen:not(.open) .front{box-shadow:inset 0 0 0 2px rgba(255,227,154,.55)}
-.slot.cur .inside{box-shadow:inset 0 3px 8px rgba(0,0,0,.8),inset 0 0 0 2px #e2c27a}
-.slot.shake{animation:shake .35s}
-.slot.bad .front{box-shadow:inset 0 0 0 3px #ff5a5a}
-@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-.deco{display:flex;align-items:center;justify-content:center;font-size:26px}
-
-.panel{position:relative;margin-top:14px;background:#f3ead7;color:#2a2416;border-radius:10px;padding:14px 16px;min-height:100px;border:2px solid #c9a14a}
-.panel h3{color:#7a1f24;margin:0 0 6px;font-size:16px;font-weight:500;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.panel ul{margin:0;padding-left:18px;line-height:1.6}
-.panel p{margin:0;line-height:1.6}
-.panel .hint{margin-top:8px;font-size:12px;color:#6b6352}
-.panel.pop{animation:pop .35s ease-out}
-@keyframes pop{from{transform:translateY(6px);opacity:.3}to{transform:none;opacity:1}}
-.big3{font-size:46px;font-weight:500;color:#7a1f24;text-align:center;line-height:1.1;margin:6px 0}
-.target{font-size:30px;font-weight:500;color:#7a1f24}
-.prog{height:8px;background:#e6dbc1;border-radius:999px;overflow:hidden;margin:8px 0 4px}
-.prog i{display:block;height:100%;background:#9b2c32;transition:width .2s}
-.pen{color:#b3363d;font-size:12px}
-.result{font-size:32px;font-weight:500;color:#7a1f24;font-variant-numeric:tabular-nums}
-.tag{font-size:11px;padding:2px 8px;border-radius:999px;background:#c9a14a;color:#3b2a08}
-.tag.x{background:#1f4a35;color:#e9f3ec}
-.tag.w{background:#7a1f24;color:#f3ead7}
-.sheet{position:relative;z-index:1;background:#fffdf7;color:#26231c;border-radius:10px;padding:22px 24px;border:2px solid #c9a14a;font-size:13.5px;line-height:1.55}
-.sheet .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;border-bottom:2px solid #7a1f24;padding-bottom:12px;margin-bottom:14px}
-.sheet h3.name{font-size:24px;color:#26231c;margin:0}
-.sheet .role{color:#7a1f24;font-weight:500}
-.sheet .coord{font-size:12.5px;color:#4a4436;text-align:right;line-height:1.6}
-.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px}
-.sheet h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7a1f24;margin:14px 0 6px;font-weight:500}
-.sheet h4:first-child{margin-top:0}
-.it{margin-bottom:9px}
-.it b{font-weight:500}
-.it .dt{float:right;color:#6b6352;font-size:12px}
-.it ul{margin:2px 0 0;padding-left:17px;color:#4a4436}
-.chips{display:flex;flex-wrap:wrap;gap:5px}
-.chip{background:#f3ead7;border:1px solid #e2d3ae;border-radius:999px;padding:2px 9px;font-size:12px}
-.lang{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:12.5px}
-.lang span:first-child{width:62px}
-.bar{flex:1;height:6px;background:#ece3cd;border-radius:999px;overflow:hidden}
-.bar i{display:block;height:100%;background:#7a1f24}
-.ground{display:block;width:calc(100% + 32px);margin:10px -16px 0;height:58px;position:relative}
-.ft{position:absolute;bottom:8px;left:16px;right:16px;display:flex;justify-content:space-between;color:#3b4a42;font-size:12px}
-.lg{display:inline-block;width:10px;height:10px;border-radius:2px;background:#c9a14a;margin-right:5px;vertical-align:-1px}
-.hide{display:none!important}
-.sheet-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
-.sheet-actions .btn{font-size:12px;padding:5px 12px}
-.sheet-actions .btn[disabled]{opacity:.7;cursor:progress}
-.pdf-mode{border:0!important;border-radius:0!important}
-@media (max-width:520px){.cols{grid-template-columns:1fr}.sheet .coord{text-align:left}.inside small{display:none}}
-/* Impression : uniquement le CV complet, sur fond blanc */
-@media print{
-  @page{size:A4;margin:12mm}
-  html,body{background:#fff!important}
-  body{padding:0!important;display:block!important;min-height:0!important}
-  .page{width:auto!important}
-  .cal{border:0!important;outline:0!important;background:#fff!important;padding:0!important;overflow:visible!important;border-radius:0!important}
-  .garland,.santa,.hd,#calView,.ground,.ft,.snow,.drop,.spark,.sheet-actions{display:none!important}
-  #cvView{display:block!important}
-  .sheet{border:0!important;border-radius:0!important;padding:0!important;font-size:11pt}
-  .it{break-inside:avoid}
-  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-}
-@media (prefers-reduced-motion:reduce){.snow,.bulb,.slot.next .leaf,.slot.shake,.bob,.leg,.panel.pop{animation:none}.leaf{transition:none}.santa{display:none}}
-</style>
-<div class="cal" id="cal">
-  <svg class="garland" viewBox="0 0 640 44" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 6 Q80 34 160 10 Q240 34 320 10 Q400 34 480 10 Q560 34 640 6" fill="none" stroke="#2c6248" stroke-width="4"/>
-    <circle class="bulb" cx="40" cy="20" r="5" fill="#e2c27a"/><circle class="bulb" cx="80" cy="26" r="5" fill="#d9534f"/><circle class="bulb" cx="120" cy="20" r="5" fill="#5b8cff"/>
-    <circle class="bulb" cx="200" cy="20" r="5" fill="#e2c27a"/><circle class="bulb" cx="240" cy="26" r="5" fill="#d9534f"/><circle class="bulb" cx="280" cy="20" r="5" fill="#5b8cff"/>
-    <circle class="bulb" cx="360" cy="20" r="5" fill="#e2c27a"/><circle class="bulb" cx="400" cy="26" r="5" fill="#d9534f"/><circle class="bulb" cx="440" cy="20" r="5" fill="#5b8cff"/>
-    <circle class="bulb" cx="520" cy="20" r="5" fill="#e2c27a"/><circle class="bulb" cx="560" cy="26" r="5" fill="#d9534f"/><circle class="bulb" cx="600" cy="20" r="5" fill="#5b8cff"/>
-  </svg>
-  <div class="santa" id="santa" aria-hidden="true">
-    <svg viewBox="0 0 245 58" width="245" height="58" id="sleigh">
-      <path d="M58 27 Q120 31 226 27" stroke="#e2c27a" stroke-width="1.4" fill="none"/>
-      <circle cx="20" cy="19" r="9" fill="#8a5a32"/>
-      <rect x="14" y="7" width="8" height="7" rx="1" fill="#2c6248"/><rect x="21" y="5" width="7" height="8" rx="1" fill="#c9a14a"/>
-      <circle cx="35" cy="20" r="8.5" fill="#c0392b"/>
-      <rect x="28" y="21" width="14" height="2.5" fill="#1a1a1a"/>
-      <circle cx="39" cy="9" r="5.2" fill="#f4c9a8"/>
-      <ellipse cx="40.5" cy="13.5" rx="5" ry="4.2" fill="#ffffff"/>
-      <path d="M33.5 7 L44.5 6.2 L48 0.5 Z" fill="#c0392b"/>
-      <rect x="33" y="5.8" width="12" height="2.6" rx="1.3" fill="#ffffff"/>
-      <circle cx="48" cy="0.8" r="2" fill="#ffffff"/>
-      <path d="M10 26 H58 Q64 26 62 33 L57 40 H17 Q10 40 10 33 Z" fill="#a52a2a"/>
-      <path d="M14 29 H56" stroke="#e2c27a" stroke-width="1.5"/>
-      <path d="M20 40 V46 M52 40 V46" stroke="#e2c27a" stroke-width="2"/>
-      <path d="M6 46 H62 Q70 46 68 39" stroke="#e2c27a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<div class="page">
+  <div class="cal" id="cal">
+    <svg class="garland" viewBox="0 0 640 44" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 6 Q80 34 160 10 Q240 34 320 10 Q400 34 480 10 Q560 34 640 6" fill="none" stroke="#2c6248" stroke-width="4"/>
+      <circle class="bulb" cx="40" cy="20" r="5" fill="#e2c27a"/><circle class="bulb" cx="80" cy="26" r="5" fill="#d9534f"/><circle class="bulb" cx="120" cy="20" r="5" fill="#5b8cff"/>
+      <circle class="bulb" cx="200" cy="20" r="5" fill="#e2c27a"/><circle class="bulb" cx="240" cy="26" r="5" fill="#d9534f"/><circle class="bulb" cx="280" cy="20" r="5" fill="#5b8cff"/>
+      <circle class="bulb" cx="360" cy="20" r="5" fill="#e2c27a"/><circle class="bulb" cx="400" cy="26" r="5" fill="#d9534f"/><circle class="bulb" cx="440" cy="20" r="5" fill="#5b8cff"/>
+      <circle class="bulb" cx="520" cy="20" r="5" fill="#e2c27a"/><circle class="bulb" cx="560" cy="26" r="5" fill="#d9534f"/><circle class="bulb" cx="600" cy="20" r="5" fill="#5b8cff"/>
     </svg>
-  </div>
-  <div class="hd">
-    <div>
-      <div class="ttl"><i class="ti ti-christmas-tree" aria-hidden="true" style="color:#3d9a6a"></i>Le calendrier d'Audran<i class="ti ti-star" aria-hidden="true" style="color:#e2c27a;font-size:16px"></i></div>
-      <div class="sub">Technicien informatique en alternance · BTS SIO SISR</div>
+    <div class="santa" id="santa" aria-hidden="true">
+      <svg viewBox="0 0 245 58" width="245" height="58" id="sleigh">
+        <path d="M58 27 Q120 31 226 27" stroke="#e2c27a" stroke-width="1.4" fill="none"/>
+        <circle cx="20" cy="19" r="9" fill="#8a5a32"/>
+        <rect x="14" y="7" width="8" height="7" rx="1" fill="#2c6248"/><rect x="21" y="5" width="7" height="8" rx="1" fill="#c9a14a"/>
+        <circle cx="35" cy="20" r="8.5" fill="#c0392b"/>
+        <rect x="28" y="21" width="14" height="2.5" fill="#1a1a1a"/>
+        <circle cx="39" cy="9" r="5.2" fill="#f4c9a8"/>
+        <ellipse cx="40.5" cy="13.5" rx="5" ry="4.2" fill="#ffffff"/>
+        <path d="M33.5 7 L44.5 6.2 L48 0.5 Z" fill="#c0392b"/>
+        <rect x="33" y="5.8" width="12" height="2.6" rx="1.3" fill="#ffffff"/>
+        <circle cx="48" cy="0.8" r="2" fill="#ffffff"/>
+        <path d="M10 26 H58 Q64 26 62 33 L57 40 H17 Q10 40 10 33 Z" fill="#a52a2a"/>
+        <path d="M14 29 H56" stroke="#e2c27a" stroke-width="1.5"/>
+        <path d="M20 40 V46 M52 40 V46" stroke="#e2c27a" stroke-width="2"/>
+        <path d="M6 46 H62 Q70 46 68 39" stroke="#e2c27a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      </svg>
     </div>
-    <div class="side">
-      <div class="cnt" id="cnt">0 / 24 cases découvertes</div>
-      <div class="best" id="best"></div>
-      <div class="btns">
-        <button class="btn red" id="cmp"><i class="ti ti-stopwatch" aria-hidden="true"></i>Mode compétition</button>
-        <button class="btn cream" id="cvb"><i class="ti ti-file-text" aria-hidden="true"></i>CV complet</button>
-        <button class="btn gold" id="unl"><i class="ti ti-lock-open" aria-hidden="true"></i>Tout débloquer</button>
-        <button class="btn" id="rst"><i class="ti ti-refresh" aria-hidden="true"></i>Tout refermer</button>
-      </div>
-    </div>
-  </div>
 
-  <div id="calView">
-    <div class="grid" id="grid"></div>
-    <div class="panel" id="panel"></div>
-  </div>
-
-  <div id="cvView" class="hide">
-    <article class="sheet" aria-label="CV complet d'Audran">
-      <div class="top">
-        <div><h3 class="name">Audran</h3><div class="role">Technicien informatique en alternance</div><div style="color:#4a4436;font-size:12.5px">BTS SIO option SISR — CFAI de Saint-Étienne</div></div>
-        <div class="coord">06 00 00 00 00<br>prenom.nom@exemple.fr<br>France · Permis B</div>
+    <header class="hd">
+      <div>
+        <h1 class="ttl"><i class="ti ti-christmas-tree" aria-hidden="true" style="color:#3d9a6a"></i>Audran — Technicien informatique en alternance</h1>
+        <p class="sub">BTS SIO option SISR · CV présenté en calendrier de l'Avent</p>
       </div>
-      <div class="cols">
-        <div>
-          <h4>Profil</h4>
-          <p style="margin:0 0 4px">18 ans, étudiant en BTS SIO option SISR, je recherche une alternance à partir de septembre 2026 pour mettre à profit mes compétences en informatique et réseaux. Sérieux, motivé et autonome.</p>
-          <h4>Expérience</h4>
-          <div class="it"><span class="dt">Oct. – Déc. 2025</span><b>Desjoyaux</b> · Stage<ul><li>Création et préparation de machines virtuelles</li><li>Configuration de switchs</li><li>Installation et configuration de Windows 11</li></ul></div>
-          <div class="it"><span class="dt">Mars – Juin 2024</span><b>Police Nationale</b> · Stage<ul><li>Masterisation de postes</li><li>Diagnostic et réparation d'imprimantes</li></ul></div>
-          <div class="it"><span class="dt">Juin 2023</span><b>IUT Saint-Étienne</b> · Stage<ul><li>Installation et mise en réseau de postes</li></ul></div>
-          <div class="it"><span class="dt">Févr. 2023</span><b>SDIS</b> · Stage d'observation<ul><li>Configuration des adresses IP de postes</li></ul></div>
-          <h4>Formation</h4>
-          <div class="it"><span class="dt">2026 – 2028</span><b>BTS SIO option SISR</b> — CFAI Saint-Étienne</div>
-          <div class="it"><span class="dt">2023 – 2026</span><b>Bac Pro CIEL</b> — Lycée Pierre Desgranges, obtenu</div>
-          <div class="it"><span class="dt">2022</span><b>Brevet des collèges</b> — mention Bien</div>
+      <div class="side">
+        <p class="cnt" id="cnt" aria-live="polite">0 / 24 cases découvertes</p>
+        <p class="best" id="best"></p>
+        <nav class="btns" aria-label="Actions du calendrier">
+          <button type="button" class="btn red" id="cmp"><i class="ti ti-stopwatch" aria-hidden="true"></i>Mode compétition</button>
+          <button type="button" class="btn cream" id="cvb" aria-pressed="false"><i class="ti ti-file-text" aria-hidden="true"></i>CV complet</button>
+          <button type="button" class="btn gold" id="unl"><i class="ti ti-lock-open" aria-hidden="true"></i>Tout débloquer</button>
+          <button type="button" class="btn" id="rst"><i class="ti ti-refresh" aria-hidden="true"></i>Tout refermer</button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="calView" aria-labelledby="titre-calendrier">
+        <h2 class="sec-title" id="titre-calendrier" tabindex="-1">Mon CV en 24 cases</h2>
+        <div class="grid" id="grid"></div>
+        <div class="panel" id="panel" aria-live="polite"></div>
+      </section>
+
+      <section id="cvView" class="hide" aria-labelledby="titre-cv">
+        <h2 class="sec-title" id="titre-cv" tabindex="-1">CV complet</h2>
+        <article class="sheet" aria-label="CV complet d'Audran">
+          <div class="top">
+            <div>
+              <p class="name">Audran</p>
+              <p class="role">Technicien informatique en alternance</p>
+              <p class="school">BTS SIO option SISR — CFAI de Saint-Étienne</p>
+            </div>
+            <p class="coord"><a href="https://github.com/Audran3">Voir mon profil GitHub</a><br>Permis B</p>
+          </div>
+          <div class="cols">
+            <div class="col">
+              <h3>Profil</h3>
+              <p>18 ans, étudiant en BTS SIO option SISR, je recherche une entreprise pour mon alternance afin de mettre à profit mes compétences en informatique et réseaux. Sérieux, motivé et autonome.</p>
+              <h3>Expérience</h3>
+              <div class="it"><span class="dt">Oct. – Déc. 2025</span><b>Desjoyaux</b> · Stage<ul><li>Création et préparation de machines virtuelles</li><li>Configuration de switchs</li><li>Installation et configuration de Windows 11</li></ul></div>
+              <div class="it"><span class="dt">Mars – Juin 2024</span><b>Police Nationale</b> · Stage<ul><li>Masterisation de postes</li><li>Diagnostic et réparation d'imprimantes</li></ul></div>
+              <div class="it"><span class="dt">Juin 2023</span><b>IUT Saint-Étienne</b> · Stage<ul><li>Installation et mise en réseau de postes</li></ul></div>
+              <div class="it"><span class="dt">Févr. 2023</span><b>SDIS</b> · Stage d'observation<ul><li>Configuration des adresses IP de postes</li></ul></div>
+              <h3>Formation</h3>
+              <div class="it"><span class="dt">2026 – 2028</span><b>BTS SIO option SISR</b> — CFAI Saint-Étienne</div>
+              <div class="it"><span class="dt">2023 – 2026</span><b>Bac Pro CIEL</b> — Lycée Pierre Desgranges, obtenu</div>
+              <div class="it"><span class="dt">2022</span><b>Brevet des collèges</b> — mention Bien</div>
+            </div>
+            <div class="col">
+              <h3>Compétences</h3>
+              <ul class="chips"><li class="chip">Virtualisation</li><li class="chip">TCP/IP, commutateurs</li><li class="chip">Switch et routeur</li><li class="chip">Bases cybersécurité</li><li class="chip">Windows 10 / 11</li><li class="chip">Excel</li><li class="chip">Word</li></ul>
+              <h3>Langues</h3>
+              <div class="lang"><span>Français</span><span class="bar" role="img" aria-label="Niveau C2"><i style="width:100%"></i></span><span>C2</span></div>
+              <div class="lang"><span>Espagnol</span><span class="bar" role="img" aria-label="Niveau B2"><i style="width:75%"></i></span><span>B2</span></div>
+              <div class="lang"><span>Anglais</span><span class="bar" role="img" aria-label="Niveau A2+"><i style="width:45%"></i></span><span>A2+</span></div>
+              <h3>Centres d'intérêt</h3>
+              <ul class="plain"><li>Vélo (compétition)</li><li>Natation</li><li>Voyages : Italie, Espagne, Angleterre</li></ul>
+              <h3>Recherche</h3>
+              <p class="plain">Alternance en BTS SIO SISR — technicien informatique</p>
+            </div>
+          </div>
+        </article>
+        <div class="sheet-actions">
+          <button type="button" class="btn cream" id="pdf"><i class="ti ti-file-download" aria-hidden="true"></i>Télécharger en PDF</button>
+          <button type="button" class="btn cream" id="print"><i class="ti ti-printer" aria-hidden="true"></i>Imprimer</button>
+          <button type="button" class="btn gold" id="back"><i class="ti ti-arrow-left" aria-hidden="true"></i>Retour au calendrier</button>
         </div>
-        <div>
-          <h4>Compétences</h4>
-          <div class="chips"><span class="chip">Virtualisation</span><span class="chip">TCP/IP, commutateurs</span><span class="chip">Switch et routeur</span><span class="chip">Bases cybersécurité</span><span class="chip">Windows 10 / 11</span><span class="chip">Excel</span><span class="chip">Word</span></div>
-          <h4>Langues</h4>
-          <div class="lang"><span>Français</span><span class="bar"><i style="width:100%"></i></span><span>C2</span></div>
-          <div class="lang"><span>Espagnol</span><span class="bar"><i style="width:75%"></i></span><span>B2</span></div>
-          <div class="lang"><span>Anglais</span><span class="bar"><i style="width:45%"></i></span><span>A2+</span></div>
-          <h4>Centres d'intérêt</h4>
-          <div style="color:#4a4436">Vélo (compétition)<br>Natation<br>Voyages : Italie, Espagne, Angleterre</div>
-          <h4>Disponibilité</h4>
-          <div style="color:#4a4436">Alternance dès septembre 2026</div>
-        </div>
-      </div>
-    </article>
-    <div class="sheet-actions">
-      <button class="btn cream" id="pdf"><i class="ti ti-file-download" aria-hidden="true"></i>Télécharger en PDF</button>
-      <button class="btn cream" id="print"><i class="ti ti-printer" aria-hidden="true"></i>Imprimer</button>
-      <button class="btn gold" id="back"><i class="ti ti-arrow-left" aria-hidden="true"></i>Retour au calendrier</button>
-    </div>
-  </div>
+      </section>
+    </main>
 
-  <svg class="ground" viewBox="0 0 640 58" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 30 Q60 14 130 26 T270 22 T420 28 T560 18 T640 26 V58 H0Z" fill="#eef3f0"/>
-    <g fill="#1f4a35"><path d="M40 30 L52 6 L64 30Z"/><path d="M60 32 L68 16 L76 32Z"/><path d="M570 26 L584 0 L598 26Z"/><path d="M596 28 L604 12 L612 28Z"/></g>
-    <g fill="#5a3a1e"><rect x="50" y="30" width="4" height="5"/><rect x="582" y="26" width="4" height="5"/></g>
-  </svg>
-  <div class="ft"><span><span class="lg"></span>Section du CV</span><span>© Audran</span></div>
+    <svg class="ground" viewBox="0 0 640 58" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 30 Q60 14 130 26 T270 22 T420 28 T560 18 T640 26 V58 H0Z" fill="#eef3f0"/>
+      <g fill="#1f4a35"><path d="M40 30 L52 6 L64 30Z"/><path d="M60 32 L68 16 L76 32Z"/><path d="M570 26 L584 0 L598 26Z"/><path d="M596 28 L604 12 L612 28Z"/></g>
+      <g fill="#5a3a1e"><rect x="50" y="30" width="4" height="5"/><rect x="582" y="26" width="4" height="5"/></g>
+    </svg>
+    <footer class="ft">
+      <p><span class="lg"></span>Case dorée = section du CV</p>
+      <p>Contact : <a href="https://github.com/Audran3">voir mon profil GitHub</a> · <a href="cv.md">CV au format Markdown</a></p>
+      <p>© Audran</p>
+    </footer>
+  </div>
 </div>
-<script>
-const S={1:["Profil","ti-user",["18 ans, étudiant BTS SIO SISR — CFAI Saint-Étienne","Sérieux, motivé, autonome","Recherche une alternance dès septembre 2026"]],
-3:["Expérience","ti-briefcase",["Desjoyaux — VM, switchs, Windows 11 (2025)","Police Nationale — masterisation, imprimantes (2024)","IUT Saint-Étienne — postes et réseau (2023)","SDIS — adressage IP (2023)"]],
-6:["Formation","ti-school",["BTS SIO SISR — 2026-2028","Bac Pro CIEL — obtenu en 2026","Brevet — mention Bien (2022)"]],
-9:["Compétences","ti-cpu",["Virtualisation","Réseaux TCP/IP, switch et routeur","Bases de la cybersécurité","Windows 10/11, Excel, Word"]],
-12:["Langues","ti-language",["Français — C2","Espagnol — B2","Anglais — A2+"]],
-15:["Centres d'intérêt","ti-bike",["Vélo en compétition","Natation","Voyages : Italie, Espagne, Angleterre"]],
-18:["Contact","ti-mail",["France · Permis B","prenom.nom@exemple.fr","Télécharger le CV (.md)"]],
-24:["Surprise du 24","ti-star",["Disponible pour une alternance en septembre 2026 — à vous d'ouvrir la porte !"]]};
-const X={2:["Astuce réseau","ti-network","ipconfig /all affiche toute la configuration réseau d'un poste Windows : adresse IP, passerelle, DNS, adresse MAC."],
-4:["Le saviez-vous ?","ti-bulb","Une adresse IPv4 compte 32 bits, soit environ 4,3 milliards d'adresses possibles. C'est pour ça qu'IPv6 existe."],
-5:["Flocon","ti-snowflake","Joyeux mois de décembre ! Il reste encore plein de cases à ouvrir avant Noël."],
-7:["Raccourci Windows","ti-keyboard","Win + V ouvre l'historique du presse-papiers : pratique pour retrouver un texte copié plus tôt."],
-8:["Étoile du jour","ti-star","Une étoile pour toi : tu avances bien dans le calendrier."],
-10:["Astuce sécurité","ti-shield-lock","Un bon mot de passe est long : une phrase de plusieurs mots vaut mieux qu'un mot court plein de symboles."],
-11:["Petit cadeau","ti-gift","Un emballage cadeau parfait, c'est comme un câble réseau bien rangé : ça ne se voit que quand c'est raté."],
-13:["Commande utile","ti-terminal-2","ping vérifie qu'une machine répond sur le réseau ; tracert montre le chemin emprunté jusqu'à elle."],
-14:["Raccourci Windows","ti-keyboard","Win + L verrouille la session en une seconde. Réflexe à prendre dès qu'on quitte son poste."],
-16:["Clochette","ti-bell","Ding dong ! La grande case du 24 se rapproche."],
-17:["Le saviez-vous ?","ti-bulb","Le modèle OSI découpe un réseau en 7 couches, de la couche physique (câbles) à la couche application."],
-19:["Astuce virtualisation","ti-server","Un instantané (snapshot) d'une machine virtuelle permet de revenir en arrière après un test raté."],
-20:["Raccourci Windows","ti-keyboard","Ctrl + Maj + Échap ouvre directement le gestionnaire des tâches."],
-21:["Le saviez-vous ?","ti-lock","Le port 443 est celui du HTTPS : le petit cadenas dans la barre d'adresse du navigateur."],
-22:["Bougie","ti-candle","Une bougie pour l'ambiance : prends une pause, Noël approche."],
-23:["Veille de la veille","ti-moon-stars","Il ne reste plus que la plus grande case du calendrier."]};
-const size={24:'big',1:'big',12:'big',6:'w2',18:'w2',9:'w2',15:'w2',3:'h2',20:'h2',7:'h2'};
-const tint={2:'g',5:'b',8:'g',11:'b',14:'g',16:'b',19:'g',22:'b',23:'g',10:'g',13:'b'};
-const deco={5:'ti-snowflake',16:'ti-bell',22:'ti-candle',11:'ti-gift',8:'ti-star'};
-const order=[24,7,1,19,'tree',12,3,22,9,15,5,11,18,2,16,6,21,13,4,20,'gift',8,17,10,23,14];
-const PENALTY=2000;
-const $=id=>document.getElementById(id);
-const g=$('grid'),p=$('panel'),cnt=$('cnt'),unl=$('unl'),cvb=$('cvb'),rst=$('rst'),cmp=$('cmp'),bestEl=$('best'),calView=$('calView'),cvView=$('cvView'),cal=$('cal'),santa=$('santa');
-const holly='<svg class="holly" viewBox="0 0 46 34" aria-hidden="true"><ellipse cx="14" cy="14" rx="13" ry="6" fill="#2c6248" transform="rotate(-25 14 14)"/><ellipse cx="32" cy="14" rx="13" ry="6" fill="#1f4a35" transform="rotate(25 32 14)"/><circle cx="21" cy="20" r="4" fill="#c0392b"/><circle cx="27" cy="22" r="4" fill="#d9534f"/><circle cx="23" cy="26" r="4" fill="#a93226"/></svg>';
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const doors={},seen=new Set(),open=new Set();let unlocked=false,cvOn=false;
-const comp={on:false,ready:false,start:0,pen:0,errors:0,timers:[]};
-let best=null;try{const v=localStorage.getItem('avent-best');if(v)best=+v;}catch(e){}
-
-function fmt(ms){ms=Math.max(0,Math.round(ms/10));const cs=ms%100,s=Math.floor(ms/100)%60,m=Math.floor(ms/6000);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+String(cs).padStart(2,'0');}
-function showBest(){bestEl.textContent=best?'Record : '+fmt(best):'';}
-function nextDoor(){for(let i=1;i<=24;i++)if(!seen.has(i))return i;return 0;}
-function setPanel(html){p.innerHTML=holly+html;p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop');}
-function intro(){setPanel('<h3>Commence par la case 1</h3><p>Les cases s\'ouvrent dans l\'ordre, de 1 à 24 : la case suivante brille. Clique sur une case ouverte pour la refermer. Pressé ? « Tout débloquer » ouvre l\'ordre libre et « CV complet » affiche tout le CV. Envie de défi ? Lance le « Mode compétition ».</p>');}
-function refresh(){const nx=nextDoor();
- if(!comp.on)cnt.textContent=seen.size+' / 24 cases découvertes';
- Object.entries(doors).forEach(([k,b])=>{k=+k;const s=seen.has(k),o=open.has(k);
-  b.classList.toggle('seen',s);b.classList.toggle('open',o);
-  b.classList.toggle('free',(unlocked||comp.on)&&!s);
-  b.classList.toggle('next',!unlocked&&!comp.on&&k===nx);
-  b.classList.toggle('wait',!unlocked&&!comp.on&&!s&&k!==nx);
-  b.setAttribute('aria-label',comp.on?(o?'Case '+k+' ouverte':'Case '+k):o?'Refermer la case '+k:s?'Rouvrir la case '+k:(unlocked||k===nx)?'Ouvrir la case '+k:'Case '+k+', fermée');});
- unl.classList.toggle('gold',!unlocked);unl.classList.toggle('done',unlocked);
- unl.innerHTML=unlocked?'<i class="ti ti-lock-open" aria-hidden="true"></i>Tout est débloqué':'<i class="ti ti-lock-open" aria-hidden="true"></i>Tout débloquer';}
-function show(n){document.querySelectorAll('.slot.cur').forEach(d=>d.classList.remove('cur'));doors[n].classList.add('cur');
- if(S[n]){setPanel('<h3>Case '+n+' · '+S[n][0]+' <span class="tag">CV</span></h3><ul>'+S[n][2].map(x=>'<li>'+x+'</li>').join('')+'</ul>');}
- else{setPanel('<h3>Case '+n+' · '+X[n][0]+' <span class="tag x">Bonus</span></h3><p></p>');p.querySelector('p').textContent=X[n][2];}
- if(seen.size===24)p.insertAdjacentHTML('beforeend','<p style="margin-top:8px;color:#7a1f24">Bravo, tu as découvert tout le calendrier. Joyeux Noël !</p>');
- p.insertAdjacentHTML('beforeend','<p class="hint">Clique à nouveau sur la case pour la refermer.</p>');}
-function sparkle(b){if(reduce)return;const r=b.getBoundingClientRect(),c=cal.getBoundingClientRect();
- const cx=r.left-c.left+r.width/2,cy=r.top-c.top+r.height/2;
- for(let i=0;i<12;i++){const s=document.createElement('span');s.className='spark';s.style.left=cx+'px';s.style.top=cy+'px';cal.appendChild(s);
-  const a=Math.random()*Math.PI*2,d=18+Math.random()*26;
-  s.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+Math.cos(a)*d+'px,'+Math.sin(a)*d+'px) scale(.3)',opacity:0}],{duration:650+Math.random()*250,easing:'ease-out'}).onfinish=()=>s.remove();}}
-/* ---------- Mode compétition ---------- */
-function compPanel(msg){const nx=nextDoor();
- p.innerHTML=holly+'<h3>Mode compétition <span class="tag w">Chrono</span></h3>'+
-  '<p>Trouve la case <span class="target">'+nx+'</span></p>'+
-  '<div class="prog"><i style="width:'+(seen.size/24*100)+'%"></i></div>'+
-  '<p style="font-size:12px;color:#6b6352">'+seen.size+' / 24 · Erreurs : '+comp.errors+' (+'+(comp.pen/1000)+' s)'+(msg?' · <span class="pen">'+msg+'</span>':'')+'</p>';}
-function setCompUi(on){g.parentElement.classList.toggle('comp',on);
- cvb.classList.toggle('hide',on);unl.classList.toggle('hide',on);rst.classList.toggle('hide',on);
- cnt.classList.toggle('chrono',on);
- cmp.innerHTML=on?'<i class="ti ti-flag" aria-hidden="true"></i>Abandonner':'<i class="ti ti-stopwatch" aria-hidden="true"></i>Mode compétition';}
-function clearTimers(){comp.timers.forEach(clearTimeout);comp.timers=[];}
-function startComp(){if(cvOn)setCv(false);clearTimers();
- seen.clear();open.clear();unlocked=false;document.querySelectorAll('.slot.cur').forEach(d=>d.classList.remove('cur'));
- Object.assign(comp,{on:true,ready:false,pen:0,errors:0});setCompUi(true);refresh();
- cnt.innerHTML='<i class="ti ti-stopwatch" aria-hidden="true"></i>00:00.00';
- const steps=['3','2','1','Partez !'];
- steps.forEach((t,i)=>comp.timers.push(setTimeout(()=>{
-  p.innerHTML=holly+'<h3>Mode compétition <span class="tag w">Chrono</span></h3><div class="big3">'+t+'</div><p style="text-align:center;font-size:12px;color:#6b6352">Ouvre les cases de 1 à 24 le plus vite possible. Mauvaise case = +2 s.</p>';
-  if(i===steps.length-1){comp.ready=true;comp.start=performance.now();comp.timers.push(setTimeout(()=>{if(comp.on)compPanel();},500));}
- },i*700)));}
-function stopComp(){clearTimers();comp.on=false;comp.ready=false;setCompUi(false);}
-function abandon(){stopComp();seen.clear();open.clear();document.querySelectorAll('.slot.cur').forEach(d=>d.classList.remove('cur'));refresh();
- setPanel('<h3>Course abandonnée</h3><p>Pas de souci, tu peux relancer le « Mode compétition » quand tu veux.</p>');}
-function finishComp(){const total=performance.now()-comp.start+comp.pen;stopComp();refresh();
- let rec=false;if(!best||total<best){best=total;rec=true;try{localStorage.setItem('avent-best',String(Math.round(best)));}catch(e){}}
- showBest();
- setPanel('<h3>Calendrier terminé ! '+(rec?'<span class="tag">Nouveau record</span>':'')+'</h3>'+
-  '<div class="result">'+fmt(total)+'</div>'+
-  '<p style="font-size:12px;color:#6b6352">Dont '+(comp.pen/1000)+' s de pénalités ('+comp.errors+' erreur'+(comp.errors>1?'s':'')+'). Record : '+fmt(best)+'</p>'+
-  '<div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap"><button class="btn red" id="again"><i class="ti ti-reload" aria-hidden="true"></i>Rejouer</button><button class="btn" id="seecv" style="color:#7a1f24;border-color:#c9a14a"><i class="ti ti-file-text" aria-hidden="true"></i>Voir le CV complet</button></div>');
- $('again').onclick=startComp;$('seecv').onclick=()=>setCv(true);
- if(!reduce)Object.values(doors).forEach((b,i)=>setTimeout(()=>sparkle(b),i*40));}
-cmp.onclick=()=>{if(comp.on)abandon();else startComp();};
-(function tick(){if(comp.on&&comp.ready){cnt.innerHTML='<i class="ti ti-stopwatch" aria-hidden="true"></i>'+fmt(performance.now()-comp.start+comp.pen);}requestAnimationFrame(tick);})();
-
-/* ---------- Construction des cases ---------- */
-order.forEach(n=>{
- if(typeof n==='string'){const d=document.createElement('div');d.className='deco';d.setAttribute('aria-hidden','true');d.innerHTML='<i class="ti ti-'+(n==='tree'?'christmas-tree':'gift')+'" style="color:'+(n==='tree'?'#3d9a6a':'#c9a14a')+'"></i>';g.appendChild(d);return;}
- const isCv=!!S[n],ic=isCv?S[n][1]:X[n][1],lab=isCv?S[n][0]:X[n][0];
- const b=document.createElement('button');b.className='slot '+(size[n]||'')+' '+(tint[n]||'')+(isCv?' cv':'');
- b.innerHTML='<span class="inside" aria-hidden="true"><i class="ti '+ic+'"></i><small>'+lab+'</small></span>'+
-  '<span class="leaf" aria-hidden="true"><span class="face front"><i class="ti ti-lock lk"></i><span class="n">'+n+'</span>'+(deco[n]&&!isCv?'<i class="ti '+deco[n]+' d"></i>':'')+'<span class="tab"></span></span><span class="face back"></span></span>';
- b.onclick=()=>{
-  if(comp.on){
-   if(!comp.ready||open.has(n))return;
-   if(n===nextDoor()){seen.add(n);open.add(n);refresh();sparkle(b);if(seen.size===24)finishComp();else compPanel();}
-   else{comp.pen+=PENALTY;comp.errors++;b.classList.remove('shake','bad');void b.offsetWidth;b.classList.add('shake','bad');setTimeout(()=>b.classList.remove('bad'),400);compPanel('Mauvaise case ! +2 s');}
-   return;}
-  if(open.has(n)){open.delete(n);b.classList.remove('cur');refresh();
-   setPanel('<h3>Case '+n+' refermée</h3><p>Tu peux la rouvrir quand tu veux, son contenu reste découvert.</p>');return;}
-  if(seen.has(n)){open.add(n);refresh();show(n);return;}
-  if(unlocked||n===nextDoor()){seen.add(n);open.add(n);refresh();sparkle(b);show(n);return;}
-  b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
-  setPanel('<h3>Pas si vite ! <span class="tag w">Fermée</span></h3><p>La case '+n+' s\'ouvrira après les autres. Ouvre d\'abord la case '+nextDoor()+', celle qui brille, utilise « Tout débloquer », ou lis directement le « CV complet ».</p>');
- };
- doors[n]=b;g.appendChild(b);});
-
-function setCv(on){cvOn=on;calView.classList.toggle('hide',on);cvView.classList.toggle('hide',!on);
- cvb.innerHTML=on?'<i class="ti ti-calendar" aria-hidden="true"></i>Calendrier':'<i class="ti ti-file-text" aria-hidden="true"></i>CV complet';
- unl.classList.toggle('hide',on);rst.classList.toggle('hide',on);cnt.classList.toggle('hide',on);cmp.classList.toggle('hide',on);bestEl.classList.toggle('hide',on);
- if(on){santa.style.opacity=0;document.querySelectorAll('.drop,.spark').forEach(d=>d.remove());}}
-cvb.onclick=()=>setCv(!cvOn);
-$('back').onclick=()=>setCv(false);
-
-/* ---------- CV complet : impression et PDF ---------- */
-$('print').onclick=()=>window.print();
-function loadHtml2pdf(){
- if(window.html2pdf)return Promise.resolve(window.html2pdf);
- return new Promise((res,rej)=>{const s=document.createElement('script');
-  s.src='https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js';
-  s.onload=()=>window.html2pdf?res(window.html2pdf):rej(new Error('html2pdf indisponible'));
-  s.onerror=()=>rej(new Error('Chargement impossible'));document.head.appendChild(s);});}
-$('pdf').onclick=async()=>{
- const b=$('pdf'),label=b.innerHTML,sheet=document.querySelector('.sheet');
- b.disabled=true;b.innerHTML='<i class="ti ti-loader-2" aria-hidden="true"></i>Création du PDF…';
- try{
-  const h2p=await loadHtml2pdf();
-  sheet.classList.add('pdf-mode');
-  await h2p().set({margin:[10,10,10,10],filename:'CV-Audran.pdf',image:{type:'jpeg',quality:.98},
-   html2canvas:{scale:2,backgroundColor:'#fffdf7',useCORS:true},
-   jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','avoid-all']}}).from(sheet).save();
- }catch(e){
-  alert('Le PDF n\'a pas pu être créé. Utilise « Imprimer » puis choisis « Enregistrer au format PDF ».');
- }finally{sheet.classList.remove('pdf-mode');b.disabled=false;b.innerHTML=label;}
-};
-unl.onclick=()=>{if(unlocked)return;unlocked=true;refresh();
- setPanel('<h3>Toutes les cases sont débloquées <span class="tag">Libre</span></h3><p>Ouvre les cases dans l\'ordre que tu veux. Les cases dorées contiennent le CV : Profil (1), Expérience (3), Formation (6), Compétences (9), Langues (12), Centres d\'intérêt (15), Contact (18) et la surprise du 24.</p>');};
-$('rst').onclick=()=>{seen.clear();open.clear();unlocked=false;document.querySelectorAll('.slot.cur').forEach(d=>d.classList.remove('cur'));refresh();intro();};
-intro();refresh();showBest();
-
-function deer(x,cls,nose){
- return '<g transform="translate('+x+' 0)"><g class="'+cls+'"><g class="bob">'+
-  '<g stroke="#6e4626" stroke-width="3" stroke-linecap="round">'+
-   '<g class="leg legA"><path d="M7 33 L5 45"/></g><g class="leg legB"><path d="M12 34 L11 45"/></g>'+
-   '<g class="leg legB"><path d="M23 34 L24 45"/></g><g class="leg legA"><path d="M28 33 L30 44"/></g></g>'+
-  '<ellipse cx="17" cy="29" rx="15" ry="7" fill="#8a5a32"/>'+
-  '<ellipse cx="4" cy="26" rx="3" ry="2.2" fill="#f3ead7"/>'+
-  '<path d="M27 26 Q31 21 34 20" stroke="#8a5a32" stroke-width="6.5" stroke-linecap="round" fill="none"/>'+
-  '<g stroke="#5a3a1e" stroke-width="2" fill="none" stroke-linecap="round"><path d="M33 15 L29 5 M30 8 L25 6 M36 14 L38 3 M37 7 L42 4"/></g>'+
-  '<ellipse cx="37" cy="19" rx="6" ry="5" fill="#8a5a32"/>'+
-  '<circle cx="36.5" cy="17" r="1.1" fill="#1a1a1a"/>'+
-  '<circle cx="43" cy="20" r="'+(nose?2.8:2)+'" fill="'+(nose?'#e03b3b':'#5a3a1e')+'"/>'+
-  '<path d="M10 25 Q17 22 24 25" stroke="#c9a14a" stroke-width="2" fill="none"/>'+
- '</g></g></g>';}
-$('sleigh').insertAdjacentHTML('beforeend',deer(98,'dr1',false)+deer(146,'dr2',false)+deer(194,'dr3',true));
-
-for(let i=0;i<18;i++){const s=document.createElement('i');s.className='ti ti-snowflake snow';s.setAttribute('aria-hidden','true');
- s.style.left=(Math.random()*100)+'%';s.style.fontSize=(9+Math.random()*9)+'px';s.style.animationDuration=(7+Math.random()*8)+'s';s.style.animationDelay=(-Math.random()*12)+'s';cal.appendChild(s);}
-const giftColors=['#c0392b','#2c6248','#c9a14a','#3e5e95','#8e44ad'];
-function dropGift(x,y){
- const d=document.createElement('div');d.className='drop';d.style.background=giftColors[Math.floor(Math.random()*giftColors.length)];
- d.style.left=x+'px';d.style.top=y+'px';cal.appendChild(d);
- const H=cal.clientHeight-y-34-Math.random()*14, dx=45+Math.random()*40, r=(Math.random()<.5?-1:1)*(180+Math.random()*260);
- const a=d.animate([{transform:'translate(0,0) rotate(0deg)',opacity:1},{transform:'translate('+dx+'px,'+H+'px) rotate('+r+'deg)',opacity:1,offset:.8},{transform:'translate('+(dx+6)+'px,'+H+'px) rotate('+r+'deg)',opacity:0}],{duration:2800,easing:'cubic-bezier(.35,0,.85,.55)'});
- a.onfinish=()=>d.remove();}
-if(!reduce){
- const FLY=10000,PERIOD=45000,SW=245;let t0=null,lastDrop=0;
- function frame(ts){if(t0===null)t0=ts;const W=cal.clientWidth,e=(ts-t0)%PERIOD;
-  if(e<FLY&&!cvOn){const k=e/FLY,x=-SW-10+(W+SW+30)*k,y=46+Math.sin(k*Math.PI*5)*6;
-   santa.style.opacity=1;santa.style.transform='translate('+x+'px,'+y+'px)';
-   if(ts-lastDrop>650&&x>10&&x<W-40){lastDrop=ts;dropGift(x+26,y+20);}}
-  else santa.style.opacity=0;
-  requestAnimationFrame(frame);}
- requestAnimationFrame(frame);}
-</script>
-</main>
 </body>
 </html>
